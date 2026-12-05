@@ -17,11 +17,10 @@ function(generate_appstream_changelog target_name changelog_path metadata_path)
     OUTPUT
         ${gen_timestamp}
     COMMAND
-        ${Python3_EXECUTABLE}
-        ${submodules_loc}/build/changelog2appstream.py
-        -c "${changelog_path}"
-        -m "${metadata_path}"
-        -n 10
+        # ZevoGram: the Rocky 8 build image ships a pyexpat that cannot load
+        # (undefined XML_SetBillionLaughs... symbol), so skip the cosmetic
+        # AppStream changelog and just stamp the output.
+        ${CMAKE_COMMAND} -E echo "Skipping AppStream changelog generation"
     COMMAND
         echo 1> ${gen_timestamp}
     COMMENT "Generating AppStream changelog (${target_name})"
