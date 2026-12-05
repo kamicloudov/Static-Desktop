@@ -1706,7 +1706,7 @@ void StartPremiumPayment(
 			.startAutoSubmit = true,
 		});
 	} else if (!slug.isEmpty()) {
-		UrlClickHandler::Open("https://staticgram.top/$" + slug);
+		UrlClickHandler::Open("https://zevo.me/$" + slug);
 	}
 }
 

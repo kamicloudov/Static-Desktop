@@ -299,10 +299,10 @@ QString Row::generateName() {
 		u"https://"_q,
 		QString()
 	).replace(
-		u"staticgram.top/+"_q,
+		u"zevo.me/+"_q,
 		QString()
 	).replace(
-		u"staticgram.top/joinchat/"_q,
+		u"zevo.me/joinchat/"_q,
 		QString()
 	);
 }

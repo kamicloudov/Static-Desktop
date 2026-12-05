@@ -2926,7 +2926,7 @@ void Panel::openTgLink(const QJsonObject &args) {
 		requestClose();
 		return;
 	}
-	_delegate->botHandleLocalUri("https://staticgram.top" + path, true);
+	_delegate->botHandleLocalUri("https://zevo.me" + path, true);
 }
 
 void Panel::openExternalLink(const QJsonObject &args) {

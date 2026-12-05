@@ -1376,7 +1376,7 @@ bool Application::openInternalUrl(const QString &url, QVariant context) {
 
 QString Application::changelogLink() const {
 	// ZevoGram: shown in the "updated to version" notice after an update.
-	return u"https://dl.staticgram.top/"_q;
+	return u"https://dl.zevo.me/"_q;
 }
 
 bool Application::openCustomUrl(
@@ -2163,7 +2163,7 @@ void Application::RegisterUrlScheme() {
 		.arguments = arguments,
 		.protocol = u"sg"_q,
 		.protocolName = u"ZevoGram Link"_q,
-		.shortAppName = u"staticgram"_q,
+		.shortAppName = u"zevogram"_q,
 		.longAppName = QCoreApplication::applicationName(),
 		.displayAppName = AppName.utf16(),
 		.displayAppDescription = AppName.utf16(),
@@ -2174,7 +2174,7 @@ void Application::RegisterUrlScheme() {
 		.arguments = arguments,
 		.protocol = u"tonsite"_q,
 		.protocolName = u"TonSite Link"_q,
-		.shortAppName = u"staticgram"_q,
+		.shortAppName = u"zevogram"_q,
 		.longAppName = QCoreApplication::applicationName(),
 		.displayAppName = AppName.utf16(),
 		.displayAppDescription = AppName.utf16(),

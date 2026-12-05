@@ -146,7 +146,7 @@ constexpr auto kReminderSetToastDuration = 4 * crl::time(1000);
 		u"graph.org"_q,
 		u"telesco.pe"_q,
 		u"fragment.com"_q,
-		u"staticgram.top"_q,
+		u"zevo.me"_q,
 	};
 }
 
@@ -199,7 +199,7 @@ constexpr auto kReminderSetToastDuration = 4 * crl::time(1000);
 	using namespace qthelp;
 
 	return regex_match(
-		"^(www\\.)?staticgram\\.top$",
+		"^(www\\.)?zevo\\.me$",
 		url.host(),
 		RegExOption::CaseInsensitive).valid();
 }

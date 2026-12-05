@@ -14,7 +14,7 @@ namespace ZevoGram {
 
 // exteraStatic badges and avatar frames (Android BadgesController /
 // ApiController, iOS ZevoGramBadges.swift): the public profile list
-// GET https://badges.staticgram.top/api/v1/profiles
+// GET https://badges.zevo.me/api/v1/profiles
 // [{"id", "type": "USER"|"CHAT", "status", "badge": {"documentId", "text"},
 //   "canChangeBadge", "deleted", "frame", "frame_params": {...}}]
 // fetched whole (with ETag) at most every minute while the UI asks for it

@@ -458,7 +458,7 @@ QString GenerateInviteLinkText(const MTPExportedChatInvite &data) {
 		u"https://"_q,
 		QString()
 	).replace(
-		u"staticgram.top/joinchat/"_q,
+		u"zevo.me/joinchat/"_q,
 		QString()
 	) : label;
 }
@@ -759,7 +759,7 @@ TextWithEntities GenerateDefaultBannedRightsChangeText(
 		not_null<ChannelData*> channel,
 		const MTPForumTopic &topic) {
 	return topic.match([&](const MTPDforumTopic &data) {
-		const auto url = u"https://staticgram.top/c/%1/%2"_q.arg(
+		const auto url = u"https://zevo.me/c/%1/%2"_q.arg(
 			peerToChannel(channel->id).bare).arg(
 				data.vid().v);
 		return tr::link(

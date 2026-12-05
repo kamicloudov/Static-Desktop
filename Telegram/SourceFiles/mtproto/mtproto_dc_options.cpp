@@ -45,11 +45,11 @@ struct BuiltInDc {
 // real multi-DC Telegram backend. Every dc_id below points at the same
 // server. Startup never blocks on DNS: the built-in DCs are built with the
 // baked-in reserve IPs (all of them are tried in parallel by the session),
-// and the signed TXT _cfg.staticgram.top is fetched asynchronously
+// and the signed TXT _cfg.zevo.me is fetched asynchronously
 // afterwards via DNS-over-HTTPS (not system DNS). Only a record whose RSA
 // signature verifies against the server identity key is used (same format
 // and check as Android, see mtproto_signed_server_txt.h); unsigned A records
-// of dc.staticgram.top are never applied, so a spoofed DNS / DoH answer
+// of dc.zevo.me are never applied, so a spoofed DNS / DoH answer
 // cannot move the client to a foreign IP. A verified public IPv4 REPLACES
 // every regular IPv4 endpoint, including ones saved from earlier
 // dc_options, so the server can move without a client rebuild. If nothing

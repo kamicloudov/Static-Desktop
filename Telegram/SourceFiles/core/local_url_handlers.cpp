@@ -2288,7 +2288,7 @@ QString TryConvertUrlToLocal(QString url) {
 
 	using namespace qthelp;
 	auto matchOptions = RegExOption::CaseInsensitive;
-	// ZevoGram: only our own sg:// scheme and staticgram.top links are
+	// ZevoGram: only our own sg:// scheme and zevo.me links are
 	// handled in-app. tg://, t.me, telegram.me and telegram.dog belong to
 	// Telegram and are left as-is, so they open externally.
 	auto tonsiteMatch = (url.indexOf(u".ton") >= 0)
@@ -2300,11 +2300,11 @@ QString TryConvertUrlToLocal(QString url) {
 	}
 	// ZevoGram: exteraGram settings links, also on t.me (Android
 	// IntentsController handles them in-app the same way).
-	if (const auto settingsMatch = regex_match(u"^(https?://)?(www\\.)?(t\\.me|telegram\\.me|telegram\\.dog|staticgram\\.top)/(exteraSettings|staticSettings)/?(\\?([^#]*))?(#|$)"_q, url, matchOptions)) {
+	if (const auto settingsMatch = regex_match(u"^(https?://)?(www\\.)?(t\\.me|telegram\\.me|telegram\\.dog|zevo\\.me)/(exteraSettings|staticSettings)/?(\\?([^#]*))?(#|$)"_q, url, matchOptions)) {
 		const auto query = settingsMatch->captured(6);
 		return u"sg://staticsettings"_q + (query.isEmpty() ? QString() : (u"?"_q + query));
 	}
-	auto telegramMeMatch = regex_match(u"^(https?://)?(www\\.)?(staticgram\\.top)/(.+)$"_q, url, matchOptions);
+	auto telegramMeMatch = regex_match(u"^(https?://)?(www\\.)?(zevo\\.me)/(.+)$"_q, url, matchOptions);
 	if (telegramMeMatch) {
 		const auto query = telegramMeMatch->capturedView(4);
 		if (const auto contactMatch = regex_match(
