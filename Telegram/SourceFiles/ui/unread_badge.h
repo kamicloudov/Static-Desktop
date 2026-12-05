@@ -91,10 +91,10 @@ public:
 private:
 	struct EmojiStatus;
 	struct BotVerifiedData;
-	struct StaticGramBadge;
+	struct ZevoGramBadge;
 
 	[[nodiscard]] int staticGramBadgeWidth() const;
-	int drawStaticGramBadge(
+	int drawZevoGramBadge(
 		Painter &p,
 		const Descriptor &descriptor,
 		DocumentId id);
@@ -105,7 +105,7 @@ private:
 
 	std::unique_ptr<EmojiStatus> _emojiStatus;
 	mutable std::unique_ptr<BotVerifiedData> _botVerifiedData;
-	std::unique_ptr<StaticGramBadge> _staticGramBadge;
+	std::unique_ptr<ZevoGramBadge> _staticGramBadge;
 
 };
 

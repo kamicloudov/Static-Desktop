@@ -2,7 +2,7 @@
 // (c) 2026 @ecronx (https://t.me/ecronx). GPLv3 with the attribution term
 // of MOKAGRAM_NOTICE.md (section 7(b)): keep this notice when copying.
 // mokagram-id: 2775002d
-// StaticGram: the mokaGram feature behind this API is removed; this is an
+// ZevoGram: the mokaGram feature behind this API is removed; this is an
 // inert stub that keeps the interface so the call sites compile unchanged.
 #include "mokagram/streamer/mokagram_streamer.h"
 

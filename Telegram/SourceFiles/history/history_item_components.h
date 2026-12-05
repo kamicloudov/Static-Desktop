@@ -894,7 +894,7 @@ struct HistoryServiceGramTransfer
 	QString failReason;
 	bool commentEncrypted = false;
 
-	// StaticGram: the same card shows a Stars transfer
+	// ZevoGram: the same card shows a Stars transfer
 	// (sgcard.messageActionStarsTransfer) and the GRAM / Stars grants,
 	// top-ups and giveaway prizes (messageActionGiftTon / GiftStars /
 	// PrizeStars), like the Android wallet cards.

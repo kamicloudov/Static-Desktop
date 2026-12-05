@@ -1115,7 +1115,7 @@ void TopBarWidget::refreshInfoButton() {
 			infoPeer->userpicShape());
 		info->showSavedMessagesOnSelf(true);
 		info->showMyNotesOnSelf(true);
-		info->showStaticGramFrame(!infoPeer->isSelf());
+		info->showZevoGramFrame(!infoPeer->isSelf());
 		_info.destroy();
 		_info = std::move(info);
 	}

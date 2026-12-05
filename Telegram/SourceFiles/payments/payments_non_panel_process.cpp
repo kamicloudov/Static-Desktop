@@ -41,7 +41,7 @@ bool IsCreditsInvoice(not_null<HistoryItem*> item) {
 	const auto invoice = media ? media->invoice() : nullptr;
 	return invoice
 		&& ((invoice->currency == Ui::kCreditsCurrency)
-			|| Ui::IsTonCurrency(invoice->currency)); // StaticGram: GRAM.
+			|| Ui::IsTonCurrency(invoice->currency)); // ZevoGram: GRAM.
 }
 
 void ProcessCreditsPayment(

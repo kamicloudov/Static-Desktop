@@ -696,7 +696,7 @@ bool SkipTaskbarSupported() {
 }
 
 QString ExecutablePathForShortcuts() {
-	// StaticGram: inside an AppImage point shortcuts at the .AppImage file.
+	// ZevoGram: inside an AppImage point shortcuts at the .AppImage file.
 	if (const auto appimage = qEnvironmentVariable("APPIMAGE")
 			; !appimage.isEmpty()) {
 		return appimage;
@@ -717,7 +717,7 @@ QString ExecutablePathForShortcuts() {
 } // namespace Platform
 
 QString psAppDataPath() {
-	// StaticGram: never pick up Telegram's legacy ~/.TelegramDesktop data.
+	// ZevoGram: never pick up Telegram's legacy ~/.TelegramDesktop data.
 	auto home = QString();
 	if (!home.isEmpty()) {
 		auto oldPath = home + u"/.TelegramDesktop/"_q;
@@ -772,8 +772,8 @@ void start() {
 				Core::Launcher::Instance().instanceHash().constData());
 		}
 
-		// StaticGram: own app id, matches StaticGram.desktop in the AppImage.
-		return u"StaticGram"_q;
+		// ZevoGram: own app id, matches ZevoGram.desktop in the AppImage.
+		return u"ZevoGram"_q;
 	}());
 
 	LOG(("App ID: %1").arg(QGuiApplication::desktopFileName()));

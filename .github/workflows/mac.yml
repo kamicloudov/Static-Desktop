@@ -7,7 +7,7 @@ jobs:
 
   macos:
     name: MacOS
-    # StaticGram: Apple Silicon (arm64) runner, arm64-only Release build.
+    # ZevoGram: Apple Silicon (arm64) runner, arm64-only Release build.
     runs-on: macos-latest
 
     strategy:
@@ -60,7 +60,7 @@ jobs:
 
       - name: Libraries.
         run: |
-          # StaticGram: Release third-party libraries too (no skip-release).
+          # ZevoGram: Release third-party libraries too (no skip-release).
           ./$REPO_NAME/Telegram/build/prepare/mac.sh silent
 
       - name: Free up some disk space.
@@ -98,7 +98,7 @@ jobs:
 
           cmake --build ../out --config Release --parallel
 
-      - name: Package StaticGram.app and DMG.
+      - name: Package ZevoGram.app and DMG.
         if: env.UPLOAD_ARTIFACT == 'true'
         run: |
           set -e
@@ -107,13 +107,13 @@ jobs:
           OUT=$ROOT/out/Release
           DIST=$GITHUB_WORKSPACE/dist
           mkdir -p $DIST
-          APP=$DIST/StaticGram.app
+          APP=$DIST/ZevoGram.app
           rm -rf "$APP"
           cp -R "$OUT/Telegram.app" "$APP"
           lipo -archs "$APP/Contents/MacOS/Telegram"
 
           # Our logo (the Windows / Linux icon) as the app icon.
-          ICONSET=$GITHUB_WORKSPACE/StaticGram.iconset
+          ICONSET=$GITHUB_WORKSPACE/ZevoGram.iconset
           ART=$ROOT/Telegram/Resources/art
           rm -rf "$ICONSET"
           mkdir -p "$ICONSET"
@@ -121,19 +121,19 @@ jobs:
             cp "$ART/icon$s.png" "$ICONSET/icon_${s}x${s}.png"
             cp "$ART/icon$s@2x.png" "$ICONSET/icon_${s}x${s}@2x.png"
           done
-          iconutil --convert icns --output "$APP/Contents/Resources/StaticGram.icns" "$ICONSET"
+          iconutil --convert icns --output "$APP/Contents/Resources/ZevoGram.icns" "$ICONSET"
 
           PLIST="$APP/Contents/Info.plist"
           PB=/usr/libexec/PlistBuddy
-          $PB -c "Set :CFBundleName StaticGram" "$PLIST"
+          $PB -c "Set :CFBundleName ZevoGram" "$PLIST"
           $PB -c "Delete :CFBundleDisplayName" "$PLIST" || true
-          $PB -c "Add :CFBundleDisplayName string StaticGram" "$PLIST"
+          $PB -c "Add :CFBundleDisplayName string ZevoGram" "$PLIST"
           $PB -c "Set :CFBundleIdentifier com.staticgram.desktop" "$PLIST"
-          $PB -c "Set :CFBundleIconFile StaticGram.icns" "$PLIST"
+          $PB -c "Set :CFBundleIconFile ZevoGram.icns" "$PLIST"
           $PB -c "Delete :CFBundleIconName" "$PLIST" || true
-          $PB -c "Set :CFBundleGetInfoString StaticGram" "$PLIST"
+          $PB -c "Set :CFBundleGetInfoString ZevoGram" "$PLIST"
           $PB -c "Set :CFBundleURLTypes:0:CFBundleURLName com.staticgram.desktop" "$PLIST" || true
-          $PB -c "Set :CFBundleURLTypes:0:CFBundleURLIconFile StaticGram.icns" "$PLIST" || true
+          $PB -c "Set :CFBundleURLTypes:0:CFBundleURLIconFile ZevoGram.icns" "$PLIST" || true
           $PB -c "Set :CFBundleShortVersionString $VERSION" "$PLIST"
           $PB -c "Set :CFBundleVersion $VERSION" "$PLIST"
           rm -f "$APP/Contents/Resources/Assets.car"
@@ -150,11 +150,11 @@ jobs:
           mkdir -p "$STAGE"
           cp -R "$APP" "$STAGE/"
           ln -s /Applications "$STAGE/Applications"
-          DMG=$DIST/StaticGram-$VERSION-macOS-arm64.dmg
-          hdiutil create -volname "StaticGram $VERSION" -srcfolder "$STAGE" -ov -format UDZO "$DMG"
+          DMG=$DIST/ZevoGram-$VERSION-macOS-arm64.dmg
+          hdiutil create -volname "ZevoGram $VERSION" -srcfolder "$STAGE" -ov -format UDZO "$DMG"
           hdiutil verify "$DMG"
           ls -la $DIST
-          echo "ARTIFACT_NAME=StaticGram-$VERSION-macOS-arm64" >> $GITHUB_ENV
+          echo "ARTIFACT_NAME=ZevoGram-$VERSION-macOS-arm64" >> $GITHUB_ENV
           echo "DMG_PATH=$DMG" >> $GITHUB_ENV
 
       - uses: actions/upload-artifact@v7

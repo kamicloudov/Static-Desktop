@@ -66,7 +66,7 @@ namespace {
 		helper.context());
 }
 
-// StaticGram: with the rounded mokaGram field the currency icon must sit
+// ZevoGram: with the rounded mokaGram field the currency icon must sit
 // inside the field, after the inner padding, vertically centred on the
 // text line, and the text must start after it.
 constexpr auto kMoneyIconLeft = 12;
@@ -240,7 +240,7 @@ not_null<NumberInput*> AddStarsInputField(
 			container,
 			st::editTagField.heightMin),
 		st::boxRowPadding);
-	// StaticGram: the text starts after the currency icon.
+	// ZevoGram: the text starts after the currency icon.
 	static const auto fieldSt = [] {
 		auto result = st::editTagField;
 		result.textMargins.setLeft(std::max(

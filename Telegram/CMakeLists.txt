@@ -77,7 +77,7 @@ include(cmake/test_wallet_phrase_shares.cmake)
 
 set_target_properties(Telegram PROPERTIES AUTOMOC ON)
 
-# mokagram: design part only (StaticGram removed all mokaGram features).
+# mokagram: design part only (ZevoGram removed all mokaGram features).
 nice_target_sources(Telegram ${src_loc}
 PRIVATE
     mokagram/appearance/mokagram_appearance.cpp
@@ -2776,9 +2776,9 @@ if (APPLE AND NOT build_macstore)
 endif()
 
 if (WIN32)
-    # StaticGram: rename the produced binary to StaticGram.exe without
+    # ZevoGram: rename the produced binary to ZevoGram.exe without
     # touching the CMake target name "Telegram" used throughout this file.
-    set_target_properties(Telegram PROPERTIES OUTPUT_NAME "StaticGram")
+    set_target_properties(Telegram PROPERTIES OUTPUT_NAME "ZevoGram")
 
     # message(${CMAKE_GENERATOR})
     # mt.exe -manifest "${res_loc}/winrc/Telegram.manifest" "-inputresource:\"$<TARGET_FILE:Telegram>\";#1" "-outputresource:\"$<TARGET_FILE:Telegram>\";#1" >NUL

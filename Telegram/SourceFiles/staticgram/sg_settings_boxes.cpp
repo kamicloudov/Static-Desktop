@@ -1,5 +1,5 @@
 /*
-This file is part of StaticGram Desktop, a fork of Telegram Desktop.
+This file is part of ZevoGram Desktop, a fork of Telegram Desktop.
 
 For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -53,7 +53,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 #include <QtGui/QPainterPath>
 
-namespace StaticGram {
+namespace ZevoGram {
 namespace {
 
 constexpr auto kMaxBadgeTextLength = 70;
@@ -62,7 +62,7 @@ constexpr auto kMaxBadgeTextLength = 70;
 const auto kCardRowMargins = QMargins(16, 2, 16, 10);
 const auto kCardSliderMargins = QMargins(16, 8, 16, 12);
 
-using namespace StaticGram::BoxParts;
+using namespace ZevoGram::BoxParts;
 
 [[nodiscard]] uint64 SelfId(not_null<Main::Session*> session) {
 	return uint64(session->userId().bare);
@@ -724,7 +724,7 @@ void TransferBadgeBox(
 }
 
 // Another user's badge (Android SupporterPeerSheet): «X supports
-// StaticGram», the number, the caption, the perks and how to get one.
+// ZevoGram», the number, the caption, the perks and how to get one.
 void PeerBadgeBox(
 		not_null<Ui::GenericBox*> box,
 		not_null<Window::SessionController*> controller,
@@ -1934,4 +1934,4 @@ void ShowPeerBadgeBox(
 	}
 }
 
-} // namespace StaticGram
+} // namespace ZevoGram

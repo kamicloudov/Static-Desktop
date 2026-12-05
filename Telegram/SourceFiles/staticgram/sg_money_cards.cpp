@@ -1,5 +1,5 @@
 /*
-This file is part of StaticGram Desktop, a fork of Telegram Desktop.
+This file is part of ZevoGram Desktop, a fork of Telegram Desktop.
 
 For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -27,7 +27,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 #include <QtGui/QPainterPath>
 
-namespace StaticGram::Money {
+namespace ZevoGram::Money {
 namespace {
 
 constexpr auto kCardRatio = 0.6;
@@ -577,4 +577,4 @@ void CardsPager::animateTo(int index) {
 	}, from, index, kAnimationDuration, anim::easeOutCirc);
 }
 
-} // namespace StaticGram::Money
+} // namespace ZevoGram::Money

@@ -869,7 +869,7 @@ bool ContactsBoxController::appendRow(not_null<UserData*> user) {
 
 namespace {
 
-// StaticGram: mutual contacts get a repeat mark on the right edge of the
+// ZevoGram: mutual contacts get a repeat mark on the right edge of the
 // contacts list (Android parity, UserCell.setMutual).
 class MutualContactRow final : public PeerListRow {
 public:

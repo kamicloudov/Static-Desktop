@@ -1,5 +1,5 @@
 /*
-This file is part of StaticGram Desktop, a fork of Telegram Desktop.
+This file is part of ZevoGram Desktop, a fork of Telegram Desktop.
 
 For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -32,7 +32,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include <QtNetwork/QNetworkReply>
 #include <QtNetwork/QNetworkRequest>
 
-namespace StaticGram::Money {
+namespace ZevoGram::Money {
 namespace {
 
 constexpr auto kCardsCacheTimeout = crl::time(30'000);
@@ -794,10 +794,10 @@ void SaveCard(
 
 void OpenCardsPurchase(not_null<Window::SessionController*> controller) {
 	Core::App().openLocalUrl(
-		u"sg://resolve?domain=StaticGramApp&start=wcard"_q,
+		u"sg://resolve?domain=ZevoGramApp&start=wcard"_q,
 		QVariant::fromValue(ClickHandlerContext{
 			.sessionWindow = base::make_weak(controller),
 		}));
 }
 
-} // namespace StaticGram::Money
+} // namespace ZevoGram::Money

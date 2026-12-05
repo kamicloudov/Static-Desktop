@@ -1,5 +1,5 @@
 /*
-This file is part of StaticGram Desktop, a fork of Telegram Desktop.
+This file is part of ZevoGram Desktop, a fork of Telegram Desktop.
 
 For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -8,12 +8,12 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 #include "mtproto/mtproto_proxy_data.h"
 
-// Official StaticGram proxies (Android MessagesController
+// Official ZevoGram proxies (Android MessagesController
 // getOfficialProxies / isOfficialProxyHost): app config sg_official_proxies
 // [{title, server, port, secret}] (an empty secret is SOCKS5) and
 // sg_official_proxy_hosts. The last list seen is kept in tdata, so it is
 // there before login too, when a proxy is needed most.
-namespace StaticGram::Proxies {
+namespace ZevoGram::Proxies {
 
 struct OfficialProxy {
 	QString title;
@@ -34,4 +34,4 @@ struct OfficialProxy {
 // pasted Telegram proxy link can be added (with the warning above).
 [[nodiscard]] QString TelegramLinkToLocal(const QString &url);
 
-} // namespace StaticGram::Proxies
+} // namespace ZevoGram::Proxies

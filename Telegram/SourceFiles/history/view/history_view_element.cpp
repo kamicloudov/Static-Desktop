@@ -1747,7 +1747,7 @@ void Element::refreshMedia(Element *replacing) {
 		}
 		_media = media->createView(this, replacing);
 	} else if (const auto transfer = item->Get<HistoryServiceGramTransfer>()) {
-		// StaticGram: Stars transfers, grants and prizes get the gold card.
+		// ZevoGram: Stars transfers, grants and prizes get the gold card.
 		_media = transfer->sgStars
 			? CreateSgStarsTransferMedia(this, replacing)
 			: CreateGramTransferMedia(this, replacing);

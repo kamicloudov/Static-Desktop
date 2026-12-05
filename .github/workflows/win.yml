@@ -28,7 +28,7 @@ jobs:
     steps:
       - name: Prepare directories.
         run: |
-          rem StaticGram: build on D: (the workspace drive); C: runs out of space.
+          rem ZevoGram: build on D: (the workspace drive); C: runs out of space.
           rem A real directory, not a link to D:\TBuild: actions/checkout keys
           rem its credentials on the resolved .git path.
           mkdir %GITHUB_WORKSPACE%\TBuild\Libraries
@@ -257,7 +257,7 @@ jobs:
         run: |
           set OUT=%TBUILD%\%REPO_NAME%\out\Release
           mkdir artifact
-          if exist %OUT%\StaticGram.exe (move %OUT%\StaticGram.exe artifact\StaticGram.exe) else (move %OUT%\Telegram.exe artifact\StaticGram.exe)
+          if exist %OUT%\ZevoGram.exe (move %OUT%\ZevoGram.exe artifact\ZevoGram.exe) else (move %OUT%\Telegram.exe artifact\ZevoGram.exe)
           if not exist %OUT%\Updater.exe (echo Updater.exe was not built, OTA updates need it & exit /b 1)
           move %OUT%\Updater.exe artifact\Updater.exe
       - uses: actions/upload-artifact@v7

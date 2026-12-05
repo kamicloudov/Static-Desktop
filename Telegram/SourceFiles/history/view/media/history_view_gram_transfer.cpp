@@ -662,7 +662,7 @@ private:
 	if (item.id.isEmpty()
 		|| item.counterparty.isEmpty()
 		|| !session->appConfig().walletAvailable()) {
-		// StaticGram: no client-side wallet, the message is all there is.
+		// ZevoGram: no client-side wallet, the message is all there is.
 		return result;
 	}
 	item.walletIdentity = session->wallet().transferWalletIdentity();
@@ -946,8 +946,8 @@ void PaintRibbonBand(
 		not_null<HistoryItem*> item,
 		bool hasAddress) {
 	if (item->history()->peer->isNotificationsUser()) {
-		// StaticGram: top-ups and grants come from the service account.
-		return u"StaticGram"_q;
+		// ZevoGram: top-ups and grants come from the service account.
+		return u"ZevoGram"_q;
 	}
 	const auto peer = item->out() ? item->history()->peer : item->from();
 	const auto user = item->history()->owner().userLoaded(peerToUser(peer->id));
@@ -1317,7 +1317,7 @@ void GramTransferCardPart::showDetails(const ClickContext &context) {
 		return;
 	}
 	if (!origin.session->appConfig().walletAvailable()) {
-		// StaticGram: GRAM is a server balance, the upstream wallet engine
+		// ZevoGram: GRAM is a server balance, the upstream wallet engine
 		// is never started, the message itself has every detail to show.
 		if (const auto item = CurrentGramTransfer(origin)) {
 			ShowSgTransferDetails(show, item);
@@ -2002,7 +2002,7 @@ GramTransferCommentPart::GramTransferCommentPart(
 	? Wallet::TransferCommentCover(item)
 	: tr::marked(std::move(display)))
 , _text(0) {
-	// StaticGram: an encrypted comment needs the upstream wallet keys.
+	// ZevoGram: an encrypted comment needs the upstream wallet keys.
 	if (_origin.session
 		&& _origin.session->appConfig().walletAvailable()
 		&& Wallet::EncryptedCommentRevealable(item)) {

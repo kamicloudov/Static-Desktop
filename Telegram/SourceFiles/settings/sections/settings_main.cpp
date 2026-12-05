@@ -176,14 +176,14 @@ Cover::Cover(
 	this,
 	st::settingsCoverBadge,
 	&user->session(),
-	Info::Profile::StaticGramBadgeForPeer(user),
+	Info::Profile::ZevoGramBadgeForPeer(user),
 	nullptr,
 	[=] {
 		return controller->isGifPausedAtLeastFor(
 			Window::GifPauseReason::Layer);
 	},
 	0, // customStatusLoopsLimit
-	Info::Profile::BadgeType::StaticGram)
+	Info::Profile::BadgeType::ZevoGram)
 , _userpic(
 	this,
 	controller,
@@ -266,7 +266,7 @@ Cover::Cover(
 		refreshNameGeometry(width());
 	}, _name->lifetime());
 	_staticGramBadge.setPremiumClickCallback([=] {
-		StaticGram::ShowBadgeBox(_controller);
+		ZevoGram::ShowBadgeBox(_controller);
 	});
 
 	_qrButton.create(this, st::infoProfileLabeledButtonQr);
@@ -361,7 +361,7 @@ void Cover::refreshNameGeometry(int newWidth) {
 	const auto badgeLeft = _name->x() + _name->width();
 	const auto badgeBottom = nameTop + _name->height();
 	_badge.move(badgeLeft, nameTop, badgeBottom);
-	// StaticGram: name [emoji status] [exteraStatic badge].
+	// ZevoGram: name [emoji status] [exteraStatic badge].
 	_staticGramBadge.move(
 		badgeLeft + (badgeWidth ? (badgeWidth + skip) : 0),
 		nameTop,
@@ -540,8 +540,8 @@ void BuildInterfaceScale(SectionBuilder &builder) {
 	builder.addSkip();
 }
 
-void BuildStaticGramSection(SectionBuilder &builder) {
-	// StaticGram: exteraStatic badge and avatar frame.
+void BuildZevoGramSection(SectionBuilder &builder) {
+	// ZevoGram: exteraStatic badge and avatar frame.
 	const auto session = builder.session();
 	const auto controller = builder.controller();
 
@@ -552,7 +552,7 @@ void BuildStaticGramSection(SectionBuilder &builder) {
 		.id = u"main/sg-money"_q,
 		.title = tr::lng_sg_money_title(),
 		.icon = { &st::menuIconTon },
-		.onClick = [=] { StaticGram::Money::ShowMoneyBox(controller); },
+		.onClick = [=] { ZevoGram::Money::ShowMoneyBox(controller); },
 		.keywords = {
 			u"money"_q,
 			u"gram"_q,
@@ -567,7 +567,7 @@ void BuildStaticGramSection(SectionBuilder &builder) {
 		.id = u"main/sg-domains"_q,
 		.title = tr::lng_sg_dns_title(),
 		.icon = { &st::menuIconLink },
-		.onClick = [=] { StaticGram::Domains::ShowDomainsBox(controller); },
+		.onClick = [=] { ZevoGram::Domains::ShowDomainsBox(controller); },
 		.keywords = { u"ton"_q, u"domain"_q, u"dns"_q, u"name"_q },
 	});
 
@@ -575,7 +575,7 @@ void BuildStaticGramSection(SectionBuilder &builder) {
 		.id = u"main/sg-badge"_q,
 		.title = tr::lng_sg_badge_title(),
 		.icon = { &st::menuIconStar },
-		.onClick = [=] { StaticGram::ShowBadgeBox(controller); },
+		.onClick = [=] { ZevoGram::ShowBadgeBox(controller); },
 		.keywords = {
 			u"badge"_q,
 			u"extera"_q,
@@ -588,8 +588,8 @@ void BuildStaticGramSection(SectionBuilder &builder) {
 		.id = u"main/sg-frame"_q,
 		.title = tr::lng_sg_frame_title(),
 		.icon = { &st::menuIconUniqueProfile },
-		.label = StaticGram::SelfAvatarFrameNameValue(session),
-		.onClick = [=] { StaticGram::ShowFrameBox(controller); },
+		.label = ZevoGram::SelfAvatarFrameNameValue(session),
+		.onClick = [=] { ZevoGram::ShowFrameBox(controller); },
 		.keywords = { u"frame"_q, u"avatar"_q, u"ring"_q },
 	});
 
@@ -597,7 +597,7 @@ void BuildStaticGramSection(SectionBuilder &builder) {
 		.id = u"main/sg-banner"_q,
 		.title = tr::lng_sg_banner_title(),
 		.icon = { &st::menuIconPhoto },
-		.onClick = [=] { StaticGram::ShowBannerBox(controller); },
+		.onClick = [=] { ZevoGram::ShowBannerBox(controller); },
 		.keywords = { u"banner"_q, u"cover"_q, u"profile"_q },
 	});
 
@@ -864,7 +864,7 @@ void Main::setupContent() {
 		BuildSectionButtons(builder);
 		builder.addSkip();
 		BuildInterfaceScale(builder);
-		BuildStaticGramSection(builder);
+		BuildZevoGramSection(builder);
 		BuildPremiumSection(builder);
 		BuildHelpSection(builder);
 
@@ -940,7 +940,7 @@ const auto kMeta = BuildHelper({
 	builder.addSkip();
 
 	BuildInterfaceScale(builder);
-	BuildStaticGramSection(builder);
+	BuildZevoGramSection(builder);
 	BuildPremiumSection(builder);
 	BuildHelpSection(builder);
 });

@@ -487,7 +487,7 @@ void Form::requestForm() {
 				: tlPrices.front().data().vamount().v;
 			const auto subscriptionPeriod
 				= data.vinvoice().data().vsubscription_period().value_or(0);
-			// StaticGram: GRAM bot invoices come as paymentFormStars with
+			// ZevoGram: GRAM bot invoices come as paymentFormStars with
 			// currency "TON" and the price in nanoton.
 			const auto ton = ::Ui::IsTonCurrency(currency);
 			if ((currency != ::Ui::kCreditsCurrency && !ton) || amount <= 0) {
@@ -646,7 +646,7 @@ void Form::processReceipt(const MTPDpayments_paymentReceiptStars &data) {
 			: nullptr,
 		.peerId = peerFromUser(data.vbot_id().v),
 		.credits = ::Ui::IsTonCurrency(qs(data.vcurrency()))
-			? CreditsAmount( // StaticGram: GRAM receipt, nanoton.
+			? CreditsAmount( // ZevoGram: GRAM receipt, nanoton.
 				int64(data.vtotal_amount().v) / ::Ui::kNanosInOne,
 				int64(data.vtotal_amount().v) % ::Ui::kNanosInOne,
 				CreditsType::Ton)

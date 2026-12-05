@@ -1,5 +1,5 @@
 /*
-This file is part of StaticGram Desktop, a fork of Telegram Desktop.
+This file is part of ZevoGram Desktop, a fork of Telegram Desktop.
 
 For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -12,7 +12,7 @@ namespace Window {
 class SessionController;
 } // namespace Window
 
-namespace StaticGram::Money {
+namespace ZevoGram::Money {
 
 // «Деньги» (Android SGMoneyActivity): own GRAM / Stars cards, the send
 // buttons and the «Transactions» / «Collectibles» tabs.
@@ -33,4 +33,4 @@ void ShowCardSheetById(
 	uint64 userId,
 	Kind kind);
 
-} // namespace StaticGram::Money
+} // namespace ZevoGram::Money

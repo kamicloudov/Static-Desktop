@@ -1,5 +1,5 @@
 /*
-This file is part of StaticGram Desktop, a fork of Telegram Desktop.
+This file is part of ZevoGram Desktop, a fork of Telegram Desktop.
 
 For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -32,7 +32,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "styles/style_settings.h"
 #include "styles/style_staticgram.h"
 
-namespace StaticGram::Money {
+namespace ZevoGram::Money {
 namespace {
 
 struct Attempt {
@@ -496,4 +496,4 @@ void ShowSendMoney(
 	}
 }
 
-} // namespace StaticGram::Money
+} // namespace ZevoGram::Money

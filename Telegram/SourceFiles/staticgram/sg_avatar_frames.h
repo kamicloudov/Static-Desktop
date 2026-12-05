@@ -1,5 +1,5 @@
 /*
-This file is part of StaticGram Desktop, a fork of Telegram Desktop.
+This file is part of ZevoGram Desktop, a fork of Telegram Desktop.
 
 For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -14,10 +14,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 class QPainter;
 
-namespace StaticGram {
+namespace ZevoGram {
 
 // exteraStatic avatar frames (Android AvatarFrames / FrameRenderer, iOS
-// StaticGramAvatarFrames.swift): inferno / pixel / solitaire / cosmos /
+// ZevoGramAvatarFrames.swift): inferno / pixel / solitaire / cosmos /
 // frost with their settings (frames-demo/CONTRACT.md).
 //
 // Everything blurred is pre-rendered per look and pixel size; a frame
@@ -71,4 +71,4 @@ void PaintAvatarFrame(
 // Drops every pre-rendered frame (theme change).
 void ClearAvatarFramesCache();
 
-} // namespace StaticGram
+} // namespace ZevoGram

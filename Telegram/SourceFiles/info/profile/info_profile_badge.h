@@ -43,7 +43,7 @@ enum class BadgeType : uchar {
 	Scam = 0x08,
 	Fake = 0x10,
 	Direct = 0x20,
-	StaticGram = 0x40, // exteraStatic badge, emojiStatusId = its emoji.
+	ZevoGram = 0x40, // exteraStatic badge, emojiStatusId = its emoji.
 };
 inline constexpr bool is_flag_type(BadgeType) { return true; }
 
@@ -104,7 +104,7 @@ private:
 	not_null<PeerData*> peer);
 [[nodiscard]] rpl::producer<Badge::Content> BotVerifyBadgeForPeer(
 	not_null<PeerData*> peer);
-[[nodiscard]] rpl::producer<Badge::Content> StaticGramBadgeForPeer(
+[[nodiscard]] rpl::producer<Badge::Content> ZevoGramBadgeForPeer(
 	not_null<PeerData*> peer);
 
 } // namespace Info::Profile

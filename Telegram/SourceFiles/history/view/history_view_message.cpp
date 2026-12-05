@@ -2554,8 +2554,8 @@ void Message::paintFromName(
 		color.setAlpha(115);
 		auto id = from ? fromNameStatusId(from) : EmojiStatusId();
 		if (!id && from) {
-			// StaticGram: exteraStatic badge when there is no emoji status.
-			id.documentId = StaticGram::BadgeDocumentId(from);
+			// ZevoGram: exteraStatic badge when there is no emoji status.
+			id.documentId = ZevoGram::BadgeDocumentId(from);
 		}
 		if (_fromNameStatus->id != id) {
 			const auto that = const_cast<Message*>(this);
@@ -4433,10 +4433,10 @@ void Message::ensureFromNameStatusLink(not_null<PeerData*> peer) const {
 		if (!controller) {
 			return;
 		} else if (!peer->emojiStatusId()
-			&& StaticGram::BadgeDocumentId(peer)) {
-			// StaticGram: the exteraStatic badge shown in place of the
+			&& ZevoGram::BadgeDocumentId(peer)) {
+			// ZevoGram: the exteraStatic badge shown in place of the
 			// emoji status opens the box about it.
-			StaticGram::ShowPeerBadgeBox(controller, peer);
+			ZevoGram::ShowPeerBadgeBox(controller, peer);
 		} else {
 			Settings::ShowEmojiStatusPremium(controller, peer);
 		}
@@ -5505,7 +5505,7 @@ void Message::validateFromNameText(PeerData *from) const {
 		|| (!from->isScam()
 			&& !from->isFake()
 			&& from != history()->peer
-			&& StaticGram::BadgeDocumentId(from))) {
+			&& ZevoGram::BadgeDocumentId(from))) {
 		if (!_fromNameStatus) {
 			_fromNameStatus = std::make_unique<FromNameStatus>();
 			const auto size = st::emojiSize;

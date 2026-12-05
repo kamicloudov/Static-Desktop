@@ -261,7 +261,7 @@ rpl::producer<QString> Changed() {
 	return Data().changed.events();
 }
 
-// StaticGram: the registry only serves the built-in design defaults now.
+// ZevoGram: the registry only serves the built-in design defaults now.
 // Nothing is read from or written to tdata/moka_settings.json, so a value
 // changed by an old mokaGram install can not switch a removed feature on.
 void Load() {

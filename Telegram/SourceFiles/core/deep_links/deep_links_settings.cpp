@@ -2139,7 +2139,7 @@ void RegisterSettingsHandlers(Router &router) {
 		.action = SettingsSection{ ::Settings::AdvancedId() },
 	});
 
-	// StaticGram: exteraStatic badge and avatar frame (Android
+	// ZevoGram: exteraStatic badge and avatar frame (Android
 	// sg://settings/extera/badge).
 	router.add(u"settings"_q, {
 		.path = u"extera/badge"_q,
@@ -2147,7 +2147,7 @@ void RegisterSettingsHandlers(Router &router) {
 			if (!ctx.controller) {
 				return Result::NeedsAuth;
 			}
-			StaticGram::ShowBadgeBox(ctx.controller);
+			ZevoGram::ShowBadgeBox(ctx.controller);
 			return Result::Handled;
 		}},
 	});
@@ -2158,7 +2158,7 @@ void RegisterSettingsHandlers(Router &router) {
 			if (!ctx.controller) {
 				return Result::NeedsAuth;
 			}
-			StaticGram::ShowFrameBox(ctx.controller);
+			ZevoGram::ShowFrameBox(ctx.controller);
 			return Result::Handled;
 		}},
 	});
@@ -2169,7 +2169,7 @@ void RegisterSettingsHandlers(Router &router) {
 			if (!ctx.controller) {
 				return Result::NeedsAuth;
 			}
-			StaticGram::ShowBannerBox(ctx.controller);
+			ZevoGram::ShowBannerBox(ctx.controller);
 			return Result::Handled;
 		}},
 	});

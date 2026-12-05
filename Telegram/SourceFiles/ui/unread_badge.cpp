@@ -123,8 +123,8 @@ struct PeerBadge::EmojiStatus {
 	bool painted = false;
 };
 
-// StaticGram: exteraStatic badge (a custom emoji) after the emoji status.
-struct PeerBadge::StaticGramBadge {
+// ZevoGram: exteraStatic badge (a custom emoji) after the emoji status.
+struct PeerBadge::ZevoGramBadge {
 	DocumentId id = 0;
 	std::unique_ptr<Ui::Text::CustomEmoji> emoji;
 	int skip = 0;
@@ -274,13 +274,13 @@ int PeerBadge::drawGetWidth(Painter &p, Descriptor &&descriptor) {
 		&& (!paintVerify || descriptor.bothVerifyAndStatus);
 	const auto paintStar = premiumStar && !paintVerify;
 
-	// StaticGram: the exteraStatic badge goes between the emoji status and
+	// ZevoGram: the exteraStatic badge goes between the emoji status and
 	// the verified check, like on Android: name [status] [badge] [verified].
 	const auto staticGramId = (descriptor.premium
 		&& descriptor.premiumFg
 		&& !peer->isScam()
 		&& !peer->isFake())
-		? StaticGram::BadgeDocumentId(peer)
+		? ZevoGram::BadgeDocumentId(peer)
 		: DocumentId();
 	const auto staticGramWidth = staticGramId
 		? staticGramBadgeWidth()
@@ -315,7 +315,7 @@ int PeerBadge::drawGetWidth(Painter &p, Descriptor &&descriptor) {
 	}
 	if (staticGramId) {
 		paintPart(verifyWidth, [&] {
-			return drawStaticGramBadge(p, descriptor, staticGramId);
+			return drawZevoGramBadge(p, descriptor, staticGramId);
 		});
 	}
 	if (paintVerify) {
@@ -330,12 +330,12 @@ int PeerBadge::staticGramBadgeWidth() const {
 	return size + st::dialogsChatTypeSkip - 2 * skip;
 }
 
-int PeerBadge::drawStaticGramBadge(
+int PeerBadge::drawZevoGramBadge(
 		Painter &p,
 		const Descriptor &descriptor,
 		DocumentId id) {
 	if (!_staticGramBadge) {
-		_staticGramBadge = std::make_unique<StaticGramBadge>();
+		_staticGramBadge = std::make_unique<ZevoGramBadge>();
 		const auto size = st::emojiSize;
 		const auto emoji = Ui::Text::AdjustCustomEmojiSize(size);
 		_staticGramBadge->skip = (size - emoji) / 2;

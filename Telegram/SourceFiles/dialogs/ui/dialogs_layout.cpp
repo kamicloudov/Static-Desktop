@@ -568,8 +568,8 @@ void PaintRow(
 				| Flag::RepliesMessages
 				| Flag::HiddenAuthor
 				| Flag::MyNotes))) {
-		// StaticGram: avatar frame (the story ring wins).
-		StaticGram::PaintPeerAvatarFrame(
+		// ZevoGram: avatar frame (the story ring wins).
+		ZevoGram::PaintPeerAvatarFrame(
 			p,
 			from,
 			QRectF(

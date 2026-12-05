@@ -182,7 +182,7 @@ QString FillAmountAndCurrency(
 	if (currency == kCreditsCurrency) {
 		return QChar(0x2B50) + Lang::FormatCountDecimal(std::abs(amount));
 	} else if (IsTonCurrency(currency)) {
-		// StaticGram: nanoton -> "1.5 GRAM" (not "TON 1,500,000,000.00").
+		// ZevoGram: nanoton -> "1.5 GRAM" (not "TON 1,500,000,000.00").
 		const auto prefix = (amount < 0)
 			? QString::fromUtf8("\xe2\x88\x92")
 			: QString();

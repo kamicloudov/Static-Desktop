@@ -84,7 +84,7 @@ public:
 	void addFromList(const MTPVector<MTPDcOption> &options);
 	void addFromOther(DcOptions &&options);
 
-	// StaticGram: fetch the signed TXT _cfg.staticgram.top in the
+	// ZevoGram: fetch the signed TXT _cfg.staticgram.top in the
 	// background (never blocking; DNS-over-HTTPS only, RSA signature
 	// checked) and point every regular IPv4 endpoint at the verified
 	// address, firing changed() for the affected DCs. The result is delivered on the context's thread and
@@ -92,7 +92,7 @@ public:
 	// the context can process events. Main thread only.
 	void startBuiltInServerLookup(not_null<QObject*> context);
 
-	// StaticGram: called after repeated connect failures; debounced. If no
+	// ZevoGram: called after repeated connect failures; debounced. If no
 	// new signed address comes, the baked-in reserve IPs are re-added.
 	void reresolveBuiltInServer(not_null<QObject*> context);
 
@@ -179,7 +179,7 @@ private:
 	// True when we have overriden options from a .tdesktop-endpoints file.
 	bool _immutable = false;
 
-	// StaticGram server lookup state, main thread only.
+	// ZevoGram server lookup state, main thread only.
 	bool _serverLookupRunning = false;
 	qint64 _serverLookupStartedAt = 0;
 

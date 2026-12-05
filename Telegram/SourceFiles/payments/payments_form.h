@@ -172,7 +172,7 @@ struct InvoiceCredits {
 	PeerId giftPeerId = PeerId(0);
 	int subscriptionPeriod = 0;
 	PeerId spendPurposePeerId = PeerId(0);
-	bool ton = false; // StaticGram: amount/credits are GRAM in nanoton.
+	bool ton = false; // ZevoGram: amount/credits are GRAM in nanoton.
 };
 
 struct InvoiceStarGift {

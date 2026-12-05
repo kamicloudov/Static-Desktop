@@ -3,7 +3,7 @@
 // of MOKAGRAM_NOTICE.md (section 7(b)): keep this notice when copying.
 // mokagram-id: 214e097e
 // Mokagram: окно установки плагина при клике на файл .plugin в чате.
-// StaticGram: the mokaGram plugin system is removed. Only the rounded box
+// ZevoGram: the mokaGram plugin system is removed. Only the rounded box
 // helper (design) and an inert first-run hook remain.
 #pragma once
 

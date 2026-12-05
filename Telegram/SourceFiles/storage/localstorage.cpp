@@ -555,8 +555,8 @@ const QString &readAutoupdatePrefixRaw() {
 			return AutoupdatePrefix(value);
 		}
 	}
-	// StaticGram: unused by the update checker, which only asks our host.
-	return AutoupdatePrefix("https://dl.staticgram.top/desktop");
+	// ZevoGram: unused by the update checker, which only asks our host.
+	return AutoupdatePrefix("https://zevo.me/desktop");
 }
 
 void writeAutoupdatePrefix(const QString &prefix) {

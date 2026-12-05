@@ -1,5 +1,5 @@
 /*
-This file is part of StaticGram Desktop, a fork of Telegram Desktop.
+This file is part of ZevoGram Desktop, a fork of Telegram Desktop.
 
 For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -32,7 +32,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include <QtGui/QClipboard>
 #include <QtGui/QGuiApplication>
 
-namespace StaticGram::Money {
+namespace ZevoGram::Money {
 namespace {
 
 struct MoveState {
@@ -311,7 +311,7 @@ void FillNftMenu(
 		}
 	}, &st::menuIconForward);
 	if (unique) {
-		// Usernames and numbers can't leave StaticGram (Android SGNftSheet
+		// Usernames and numbers can't leave ZevoGram (Android SGNftSheet
 		// offers them to users only).
 		menu->addAction(tr::lng_sg_nft_transfer_to_address(tr::now), [=] {
 			if (const auto strong = weak.get()) {
@@ -360,4 +360,4 @@ void FillNftTransferMenu(
 	}, &st::menuIconSend);
 }
 
-} // namespace StaticGram::Money
+} // namespace ZevoGram::Money

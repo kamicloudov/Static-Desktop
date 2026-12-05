@@ -1,5 +1,5 @@
 /*
-This file is part of StaticGram Desktop, a fork of Telegram Desktop.
+This file is part of ZevoGram Desktop, a fork of Telegram Desktop.
 
 For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -12,9 +12,9 @@ class RoundButton;
 class VerticalLayout;
 } // namespace Ui
 
-namespace StaticGram::BoxParts {
+namespace ZevoGram::BoxParts {
 
-// The mokaGram Material-3 look for the StaticGram boxes: a rounded layer,
+// The mokaGram Material-3 look for the ZevoGram boxes: a rounded layer,
 // pill buttons and the rows grouped into rounded cards on the box bg.
 
 void SetupBox(not_null<Ui::GenericBox*> box);
@@ -43,4 +43,4 @@ not_null<Ui::RoundButton*> AddMainButton(
 	Fn<void()> callback,
 	int top = 10);
 
-} // namespace StaticGram::BoxParts
+} // namespace ZevoGram::BoxParts

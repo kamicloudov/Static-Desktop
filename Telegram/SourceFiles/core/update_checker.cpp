@@ -87,7 +87,7 @@ bool UpdaterIsDisabled = true;
 bool UpdaterIsDisabled = false;
 #endif // TDESKTOP_DISABLE_AUTOUPDATE
 
-// StaticGram: updates come only from our own host, never from Telegram.
+// ZevoGram: updates come only from our own host, never from Telegram.
 // <prefix>/current is the JSON feed written by sg-desktop-sign-update.sh,
 // its links are relative to the prefix and point to v2 packages signed
 // with our keys (Resources/update/), packages signed by Telegram fail the
@@ -95,7 +95,7 @@ bool UpdaterIsDisabled = false;
 constexpr auto kUpdatesPrefix = "https://dl.staticgram.top/desktop"_cs;
 constexpr auto kManualDownloadUrl = "https://dl.staticgram.top/"_cs;
 
-// StaticGram: our feed is a small static file, so the checks are more
+// ZevoGram: our feed is a small static file, so the checks are more
 // frequent than upstream's eight hours (a mandatory release must reach
 // clients quickly), and the first check of a launch is not delayed.
 constexpr auto kUpdateDelayConstPart = 2 * 3600;
@@ -751,7 +751,7 @@ rpl::lifetime &Checker::lifetime() {
 HttpChecker::HttpChecker(bool testing) : Checker(testing) {
 }
 
-// StaticGram: a release is mandatory for this build when an entry of the
+// ZevoGram: a release is mandatory for this build when an entry of the
 // channels it follows has "can_not_skip" and is newer than AppVersion, or
 // has "min_version" above AppVersion (like Android's can_not_skip). The
 // result names the newest offered version, the one that gets installed.
@@ -1820,7 +1820,7 @@ void Updater::start(bool forceWait) {
 	}
 
 	_timer.cancel();
-	// StaticGram: the feed is checked even with automatic updates off,
+	// ZevoGram: the feed is checked even with automatic updates off,
 	// HttpChecker downloads then only a mandatory release.
 	if (_action != Action::Waiting) {
 		return;
@@ -1865,7 +1865,7 @@ void Updater::start(bool forceWait) {
 			&_httpImplementation,
 			std::make_unique<HttpChecker>(_testing));
 
-		// StaticGram: no MTP feed, Telegram's update channels don't exist
+		// ZevoGram: no MTP feed, Telegram's update channels don't exist
 		// on our server. The empty checker just reports a failure.
 		startImplementation(&_mtpImplementation, nullptr);
 

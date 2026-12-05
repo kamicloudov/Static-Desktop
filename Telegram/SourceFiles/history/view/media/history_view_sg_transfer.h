@@ -1,5 +1,5 @@
 /*
-This file is part of StaticGram Desktop, a fork of Telegram Desktop.
+This file is part of ZevoGram Desktop, a fork of Telegram Desktop.
 
 For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -17,7 +17,7 @@ namespace HistoryView {
 class Element;
 class Media;
 
-// StaticGram: the gold Stars card (Android WalletActionLayout.setStars) for
+// ZevoGram: the gold Stars card (Android WalletActionLayout.setStars) for
 // sgcard.messageActionStarsTransfer and for the Stars grants and giveaway
 // prizes (messageActionGiftStars / messageActionPrizeStars), with the
 // comment under it. The item has HistoryServiceGramTransfer with sgStars.

@@ -393,7 +393,7 @@ void Instance::Private::start() {
 	Assert(!hasMainDcId() == isKeysDestroyer());
 	requestConfig();
 
-	// StaticGram: sessions above already try the baked-in reserve IPs (and
+	// ZevoGram: sessions above already try the baked-in reserve IPs (and
 	// any saved address); the signed server address is fetched asynchronously and
 	// replaces them (dcOptions().changed() -> reconnect). Sessions ask for a
 	// new lookup after repeated connect failures (SessionPrivate).

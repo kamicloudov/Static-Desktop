@@ -1,5 +1,5 @@
 /*
-This file is part of StaticGram Desktop, a fork of Telegram Desktop.
+This file is part of ZevoGram Desktop, a fork of Telegram Desktop.
 
 For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -19,7 +19,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 #include <QtCore/QPointer>
 
-namespace StaticGram {
+namespace ZevoGram {
 namespace {
 
 constexpr auto kRetryShowDelay = crl::time(1000);
@@ -212,4 +212,4 @@ void SetupForcedUpdate(rpl::lifetime &lifetime) {
 	}, lifetime);
 }
 
-} // namespace StaticGram
+} // namespace ZevoGram

@@ -1253,7 +1253,7 @@ void SessionNavigation::resolveConferenceCall(
 }
 
 void SessionNavigation::showBoostError(const MTP::Error &error) {
-	// StaticGram: a frozen account gets FROZEN_METHOD_INVALID from
+	// ZevoGram: a frozen account gets FROZEN_METHOD_INVALID from
 	// premium.applyBoost; show the freeze box (or the server error), never a
 	// boost that did not happen.
 	const auto type = error.type();

@@ -1,5 +1,5 @@
 /*
-This file is part of StaticGram Desktop, a fork of Telegram Desktop.
+This file is part of ZevoGram Desktop, a fork of Telegram Desktop.
 
 For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -14,7 +14,7 @@ namespace Ui::Text {
 class CustomEmoji;
 } // namespace Ui::Text
 
-namespace StaticGram::Money {
+namespace ZevoGram::Money {
 
 // One card face (Android SGCardView / WalletCardComponent.setSgCard): the
 // unique gift background (backdrop gradient + pattern) or the stock look,
@@ -100,4 +100,4 @@ private:
 [[nodiscard]] int CardHeight(int width);
 [[nodiscard]] Kind KindByIndex(int index);
 
-} // namespace StaticGram::Money
+} // namespace ZevoGram::Money

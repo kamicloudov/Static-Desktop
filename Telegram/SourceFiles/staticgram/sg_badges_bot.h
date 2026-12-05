@@ -1,5 +1,5 @@
 /*
-This file is part of StaticGram Desktop, a fork of Telegram Desktop.
+This file is part of ZevoGram Desktop, a fork of Telegram Desktop.
 
 For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -14,9 +14,9 @@ class Session;
 
 class UserData;
 
-namespace StaticGram {
+namespace ZevoGram {
 
-// StaticGram badge settings from help.getAppConfig (sg_badges_*), with the
+// ZevoGram badge settings from help.getAppConfig (sg_badges_*), with the
 // same fallbacks as Android BadgesConfig.
 struct BadgesConfig {
 	QString apiUrl;
@@ -84,4 +84,4 @@ void RefreshAllowedFrames(
 	not_null<Main::Session*> session,
 	const QString &style);
 
-} // namespace StaticGram
+} // namespace ZevoGram

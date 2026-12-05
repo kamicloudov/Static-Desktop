@@ -1,5 +1,5 @@
 /*
-This file is part of StaticGram Desktop, a fork of Telegram Desktop.
+This file is part of ZevoGram Desktop, a fork of Telegram Desktop.
 
 For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -19,7 +19,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include <QtCore/QJsonObject>
 #include <QtCore/QRegularExpression>
 
-namespace StaticGram::Proxies {
+namespace ZevoGram::Proxies {
 namespace {
 
 constexpr auto kMaxCacheSize = qint64(256 * 1024);
@@ -221,4 +221,4 @@ QString TelegramLinkToLocal(const QString &url) {
 		: QString();
 }
 
-} // namespace StaticGram::Proxies
+} // namespace ZevoGram::Proxies

@@ -1,5 +1,5 @@
 /*
-This file is part of StaticGram Desktop, a fork of Telegram Desktop.
+This file is part of ZevoGram Desktop, a fork of Telegram Desktop.
 
 For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -12,7 +12,7 @@ namespace Window {
 class SessionController;
 } // namespace Window
 
-namespace StaticGram::Money {
+namespace ZevoGram::Money {
 
 // Android SGSendMoneyView: the recipient, the amount (GRAM with 9 decimals
 // or whole Stars), an optional comment and one confirm button. Without a
@@ -25,4 +25,4 @@ void ShowSendMoney(
 
 [[nodiscard]] bool CanReceiveMoney(not_null<UserData*> user);
 
-} // namespace StaticGram::Money
+} // namespace ZevoGram::Money

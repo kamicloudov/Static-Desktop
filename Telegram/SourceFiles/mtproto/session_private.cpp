@@ -1103,7 +1103,7 @@ void SessionPrivate::connectToServer(bool afterConfig) {
 				instance->requestConfigIfOld();
 			});
 		}
-		// StaticGram: the server may have moved, ask DcOptions to fetch the
+		// ZevoGram: the server may have moved, ask DcOptions to fetch the
 		// signed TXT again (debounced there) after repeated failures.
 		const auto regular = (_currentDcType != DcType::Cdn)
 			&& (_currentDcType != DcType::Temporary)

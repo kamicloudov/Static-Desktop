@@ -1,5 +1,5 @@
 /*
-This file is part of StaticGram Desktop, a fork of Telegram Desktop.
+This file is part of ZevoGram Desktop, a fork of Telegram Desktop.
 
 For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -13,7 +13,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 // (fragment.staticgram.top/api/nft/item/domain/<name>/media.png), with the
 // local vector render of the same flat card meanwhile and for the domains
 // that are not minted yet.
-namespace StaticGram::Domains {
+namespace ZevoGram::Domains {
 
 // The server card of "alice" / "alice.ton".
 [[nodiscard]] QString CardMediaUrl(const QString &name);
@@ -46,4 +46,4 @@ private:
 
 };
 
-} // namespace StaticGram::Domains
+} // namespace ZevoGram::Domains

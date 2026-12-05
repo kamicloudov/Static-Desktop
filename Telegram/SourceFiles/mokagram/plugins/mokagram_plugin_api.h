@@ -3,7 +3,7 @@
 // of MOKAGRAM_NOTICE.md (section 7(b)): keep this notice when copying.
 // mokagram-id: 93ab7964
 // Mokagram: SDK плагинов на стороне клиента (мост к Qt) и входы хуков обновлений.
-// StaticGram: the mokaGram plugin system is removed; inert hook only.
+// ZevoGram: the mokaGram plugin system is removed; inert hook only.
 #pragma once
 
 class PeerData;

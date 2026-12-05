@@ -245,7 +245,7 @@ template <typename T>
 		return Ui::CreditsEmojiSmall().append(
 			Lang::FormatCountDecimal(std::abs(amount)));
 	} else if (Ui::IsTonCurrency(currency)) {
-		// StaticGram: GRAM amounts come in nanoton.
+		// ZevoGram: GRAM amounts come in nanoton.
 		return Ui::TonAmountWithEmoji(std::abs(amount));
 	}
 	return { Ui::FillAmountAndCurrency(amount, currency) };
@@ -5880,7 +5880,7 @@ void HistoryItem::createServiceFromMtp(const MTPDmessageService &message) {
 		payment->recurringInit = data.is_recurring_init();
 		payment->recurringUsed = data.is_recurring_used();
 		payment->isCreditsCurrency = (currency == Ui::kCreditsCurrency)
-			|| Ui::IsTonCurrency(currency); // StaticGram: GRAM receipts.
+			|| Ui::IsTonCurrency(currency); // ZevoGram: GRAM receipts.
 		payment->amount = AmountAndStarCurrency(amount, currency);
 		payment->invoiceLink = std::make_shared<LambdaClickHandler>([=](
 				ClickContext context) {
@@ -5918,7 +5918,7 @@ void HistoryItem::createServiceFromMtp(const MTPDmessageService &message) {
 	} else if (type == mtpc_messageActionGiftTon
 		|| type == mtpc_messageActionGiftStars
 		|| type == mtpc_messageActionPrizeStars) {
-		// StaticGram: grants, top-ups, withdrawals and prizes are drawn as
+		// ZevoGram: grants, top-ups, withdrawals and prizes are drawn as
 		// the wallet card of a transfer (Android SgGrantCards).
 		const auto card = [&](int64 amount, const QString &id, bool stars) {
 			AddComponents(HistoryServiceGramTransfer::Bit());
@@ -6528,7 +6528,7 @@ void HistoryItem::setServiceMessageByAction(const MTPmessageAction &action) {
 		return prepareGramTransferText();
 	};
 
-	// StaticGram: Stars sent between users (sgcard.sendStars).
+	// ZevoGram: Stars sent between users (sgcard.sendStars).
 	auto prepareSgStarsTransfer = [&](
 			const MTPDsgcard_messageActionStarsTransfer &action) {
 		auto result = PreparedServiceText();
@@ -7372,7 +7372,7 @@ void HistoryItem::setServiceMessageByAction(const MTPmessageAction &action) {
 		auto result = PreparedServiceText();
 		const auto amount = action.vamount().v;
 		const auto currency = qs(action.vcurrency());
-		// StaticGram: the gift is GRAM (crypto_amount, nanoton). The fiat
+		// ZevoGram: the gift is GRAM (crypto_amount, nanoton). The fiat
 		// pair is optional: without it the server repeats "TON"/nanoton.
 		auto cost = Ui::TonAmountWithEmoji(
 			std::abs(int64(action.vcrypto_amount().v)));
@@ -8338,7 +8338,7 @@ void HistoryItem::processAction(const MTPMessageAction &action) {
 			});
 	}, [&](const MTPDmessageActionGiftStars &data) {
 		if (Has<HistoryServiceGramTransfer>()) {
-			return; // StaticGram: drawn as a wallet card.
+			return; // ZevoGram: drawn as a wallet card.
 		}
 		_media = std::make_unique<Data::MediaGiftBox>(
 			this,
@@ -8347,7 +8347,7 @@ void HistoryItem::processAction(const MTPMessageAction &action) {
 			data.vstars().v);
 	}, [&](const MTPDmessageActionGiftTon &data) {
 		if (Has<HistoryServiceGramTransfer>()) {
-			return; // StaticGram: drawn as a wallet card.
+			return; // ZevoGram: drawn as a wallet card.
 		}
 		_media = std::make_unique<Data::MediaGiftBox>(
 			this,
@@ -8356,7 +8356,7 @@ void HistoryItem::processAction(const MTPMessageAction &action) {
 			data.vcrypto_amount().v);
 	}, [&](const MTPDmessageActionPrizeStars &data) {
 		if (Has<HistoryServiceGramTransfer>()) {
-			return; // StaticGram: drawn as a wallet card.
+			return; // ZevoGram: drawn as a wallet card.
 		}
 		_media = std::make_unique<Data::MediaGiftBox>(
 			this,
@@ -8922,7 +8922,7 @@ PreparedServiceText HistoryItem::prepareGramTransferText(
 	auto result = PreparedServiceText();
 	const auto transfer = Get<HistoryServiceGramTransfer>();
 	if (!transfer || transfer->sgPrize) {
-		// StaticGram: a prize keeps its own text about the giveaway.
+		// ZevoGram: a prize keeps its own text about the giveaway.
 		return result;
 	}
 	auto amount = transfer->sgStars

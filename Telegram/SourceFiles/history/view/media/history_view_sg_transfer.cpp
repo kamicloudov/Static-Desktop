@@ -1,5 +1,5 @@
 /*
-This file is part of StaticGram Desktop, a fork of Telegram Desktop.
+This file is part of ZevoGram Desktop, a fork of Telegram Desktop.
 
 For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -89,7 +89,7 @@ constexpr auto kGrantPrefix = "sggrant:";
 		}
 	}
 	if (item->history()->peer->isNotificationsUser()) {
-		return u"StaticGram"_q;
+		return u"ZevoGram"_q;
 	}
 	const auto peer = TransferOutgoing(item, transfer)
 		? item->history()->peer.get()
@@ -333,7 +333,7 @@ void SgTransferDetailsBox(
 		not_null<Ui::GenericBox*> box,
 		std::shared_ptr<Main::SessionShow> show,
 		not_null<HistoryItem*> item) {
-	using namespace StaticGram::BoxParts;
+	using namespace ZevoGram::BoxParts;
 	const auto transfer = item->Get<HistoryServiceGramTransfer>();
 	Assert(transfer != nullptr);
 

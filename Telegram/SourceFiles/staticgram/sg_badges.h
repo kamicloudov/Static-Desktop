@@ -1,5 +1,5 @@
 /*
-This file is part of StaticGram Desktop, a fork of Telegram Desktop.
+This file is part of ZevoGram Desktop, a fork of Telegram Desktop.
 
 For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -10,10 +10,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 class PeerData;
 
-namespace StaticGram {
+namespace ZevoGram {
 
 // exteraStatic badges and avatar frames (Android BadgesController /
-// ApiController, iOS StaticGramBadges.swift): the public profile list
+// ApiController, iOS ZevoGramBadges.swift): the public profile list
 // GET https://badges.staticgram.top/api/v1/profiles
 // [{"id", "type": "USER"|"CHAT", "status", "badge": {"documentId", "text"},
 //   "canChangeBadge", "deleted", "frame", "frame_params": {...}}]
@@ -103,4 +103,4 @@ void PaintPeerAvatarFrame(
 	QRectF allowed,
 	double opacity = 1.);
 
-} // namespace StaticGram
+} // namespace ZevoGram

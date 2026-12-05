@@ -106,7 +106,7 @@ public:
 		Fn<void(ChosenImage)> chosen);
 	void showSavedMessagesOnSelf(bool enabled);
 	void showMyNotesOnSelf(bool enabled);
-	void showStaticGramFrame(bool enabled); // exteraStatic avatar frame
+	void showZevoGramFrame(bool enabled); // exteraStatic avatar frame
 	void overrideShape(PeerUserpicShape shape);
 
 	// Role::ChoosePhoto or Role::ChangePhoto

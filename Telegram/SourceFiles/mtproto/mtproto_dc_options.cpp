@@ -41,7 +41,7 @@ struct BuiltInDc {
 	int port;
 };
 
-// StaticGram runs a single, self-hosted MTProto server (gramsrv), not the
+// ZevoGram runs a single, self-hosted MTProto server (gramsrv), not the
 // real multi-DC Telegram backend. Every dc_id below points at the same
 // server. Startup never blocks on DNS: the built-in DCs are built with the
 // baked-in reserve IPs (all of them are tried in parallel by the session),
@@ -55,35 +55,35 @@ struct BuiltInDc {
 // dc_options, so the server can move without a client rebuild. If nothing
 // verifies, the current addresses stay; after several failed connects in a
 // row the lookup is repeated (debounced) and the reserve IPs are re-added.
-constexpr auto kStaticGramServerHost = "_cfg.staticgram.top";
-constexpr auto kStaticGramServerPort = 2398;
-constexpr const char *kStaticGramServerFallbackIps[] = {
-	"185.246.223.47",
+constexpr auto kZevoGramServerHost = "_cfg.zevo.me";
+constexpr auto kZevoGramServerPort = 2398;
+constexpr const char *kZevoGramServerFallbackIps[] = {
+	"144.31.34.156",
 };
-constexpr auto kStaticGramDohTimeoutMs = 5000;
-constexpr auto kStaticGramReresolveDebounce = 30 * crl::time(1000);
+constexpr auto kZevoGramDohTimeoutMs = 5000;
+constexpr auto kZevoGramReresolveDebounce = 30 * crl::time(1000);
 
-std::mutex StaticGramResolvedIpMutex;
-std::string StaticGramResolvedIp; // Guarded by StaticGramResolvedIpMutex.
+std::mutex ZevoGramResolvedIpMutex;
+std::string ZevoGramResolvedIp; // Guarded by ZevoGramResolvedIpMutex.
 
-[[nodiscard]] std::string ResolvedStaticGramServerIp() {
-	std::lock_guard<std::mutex> lock(StaticGramResolvedIpMutex);
-	return StaticGramResolvedIp;
+[[nodiscard]] std::string ResolvedZevoGramServerIp() {
+	std::lock_guard<std::mutex> lock(ZevoGramResolvedIpMutex);
+	return ZevoGramResolvedIp;
 }
 
-void RememberStaticGramServerIp(const std::string &ip) {
-	std::lock_guard<std::mutex> lock(StaticGramResolvedIpMutex);
-	StaticGramResolvedIp = ip;
+void RememberZevoGramServerIp(const std::string &ip) {
+	std::lock_guard<std::mutex> lock(ZevoGramResolvedIpMutex);
+	ZevoGramResolvedIp = ip;
 }
 
 // Resolved IP (if any) first, then the baked-in reserve IPs.
-[[nodiscard]] std::vector<std::string> CurrentStaticGramServerIps() {
+[[nodiscard]] std::vector<std::string> CurrentZevoGramServerIps() {
 	auto result = std::vector<std::string>();
-	const auto resolved = ResolvedStaticGramServerIp();
+	const auto resolved = ResolvedZevoGramServerIp();
 	if (!resolved.empty()) {
 		result.push_back(resolved);
 	}
-	for (const auto ip : kStaticGramServerFallbackIps) {
+	for (const auto ip : kZevoGramServerFallbackIps) {
 		if (ranges::find(result, std::string(ip)) == end(result)) {
 			result.push_back(ip);
 		}
@@ -105,7 +105,7 @@ void RememberStaticGramServerIp(const std::string &ip) {
 // Normalized address if the text is a usable public IPv4, empty otherwise.
 // Cloudflare ranges are rejected too: if the zone is proxied, the A record
 // points at Cloudflare, and MTProto on our port does not pass through it.
-[[nodiscard]] std::string ValidStaticGramServerIp(const QString &text) {
+[[nodiscard]] std::string ValidZevoGramServerIp(const QString &text) {
 	auto address = QHostAddress();
 	if (!address.setAddress(text.trimmed())
 		|| address.protocol() != QAbstractSocket::IPv4Protocol) {
@@ -155,7 +155,7 @@ void RememberStaticGramServerIp(const std::string &ip) {
 	return address.toString().toStdString();
 }
 
-[[nodiscard]] bool IsStaticGramServerEndpoint(
+[[nodiscard]] bool IsZevoGramServerEndpoint(
 		const DcOptions::Endpoint &endpoint) {
 	using Flag = DcOptions::Flag;
 	return !isTemporaryDcId(endpoint.id)
@@ -179,14 +179,14 @@ void DropDuplicateEndpoints(std::vector<DcOptions::Endpoint> &endpoints) {
 }
 
 // Points every regular IPv4 endpoint at the given IP. Returns changed DCs.
-std::vector<DcId> ReplaceStaticGramServerIp(
+std::vector<DcId> ReplaceZevoGramServerIp(
 		base::flat_map<DcId, std::vector<DcOptions::Endpoint>> &data,
 		const std::string &ip) {
 	auto changed = std::vector<DcId>();
 	for (auto &[dcId, endpoints] : data) {
 		auto moved = false;
 		for (auto &endpoint : endpoints) {
-			if (IsStaticGramServerEndpoint(endpoint) && endpoint.ip != ip) {
+			if (IsZevoGramServerEndpoint(endpoint) && endpoint.ip != ip) {
 				endpoint.ip = ip;
 				moved = true;
 			}
@@ -200,13 +200,13 @@ std::vector<DcId> ReplaceStaticGramServerIp(
 }
 
 // Adds the reserve IPs to every DC that has a regular IPv4 endpoint.
-std::vector<DcId> AddStaticGramFallbackIps(
+std::vector<DcId> AddZevoGramFallbackIps(
 		base::flat_map<DcId, std::vector<DcOptions::Endpoint>> &data) {
 	using Flag = DcOptions::Flag;
-	const auto ips = CurrentStaticGramServerIps();
+	const auto ips = CurrentZevoGramServerIps();
 	auto changed = std::vector<DcId>();
 	for (auto &[dcId, endpoints] : data) {
-		if (!ranges::any_of(endpoints, IsStaticGramServerEndpoint)) {
+		if (!ranges::any_of(endpoints, IsZevoGramServerEndpoint)) {
 			continue;
 		}
 		auto added = false;
@@ -214,14 +214,14 @@ std::vector<DcId> AddStaticGramFallbackIps(
 			const auto has = ranges::any_of(endpoints, [&](
 					const DcOptions::Endpoint &endpoint) {
 				return (endpoint.ip == ip)
-					&& (endpoint.port == kStaticGramServerPort);
+					&& (endpoint.port == kZevoGramServerPort);
 			});
 			if (!has) {
 				endpoints.emplace_back(
 					dcId,
 					DcOptions::Flags(Flag::f_static),
 					ip,
-					kStaticGramServerPort,
+					kZevoGramServerPort,
 					bytes::vector());
 				added = true;
 			}
@@ -247,9 +247,9 @@ const BuiltInDc kBuiltInDcsTest[] = {
 	{ 3, "", 0 },
 };
 
-// StaticGram: no separate IPv4/IPv6 topology for a single self-hosted server.
+// ZevoGram: no separate IPv4/IPv6 topology for a single self-hosted server.
 
-// StaticGram runs a single self-hosted MTProto server (gramsrv); the active
+// ZevoGram runs a single self-hosted MTProto server (gramsrv); the active
 // server RSA key plus two reserve keys let the server rotate its identity
 // without a client rebuild (the client matches whichever fingerprint res_pq
 // advertises). The keys are not stored as plaintext PEM: each is XOR-
@@ -422,11 +422,16 @@ namespace {
 	}
 
 	[[nodiscard]] std::vector<std::string> SgServerPublicKeys() {
-		std::vector<std::string> keys;
-		keys.push_back(SgDeobfuscateKey(sgDk0a, sizeof(sgDk0a), sgDk0b, sizeof(sgDk0b), 0x5a3c1e7fu));
-		keys.push_back(SgDeobfuscateKey(sgDk1a, sizeof(sgDk1a), sgDk1b, sizeof(sgDk1b), 0x11d4b2c9u));
-		keys.push_back(SgDeobfuscateKey(sgDk2a, sizeof(sgDk2a), sgDk2b, sizeof(sgDk2b), 0x7e9043abu));
-		return keys;
+		static const auto kZevoGramServerKey = std::string(
+			"-----BEGIN RSA PUBLIC KEY-----\n"
+			"MIIBCgKCAQEA2ab4/fIXtFLf537TnppkHHwgBcqwXSrcV1U0MZ6tUBKAASei54bT\n"
+			"g3rBRhEbsod5kYKYlpKudMZdIxN3T68By3LaKjNqb8g7bKwpQvf3RmcZ06YcTVyZ\n"
+			"RF3SBK4HecduqEx7QSYdkAbrovNCRTg7lEfmCqD43welzOF7OaG3ddIqCgbqWnhZ\n"
+			"z+nWNbs2dydfNcZz9/CvDvdtgMqkzVwNifRGhPTEFfK60a+3m8IAJCSDwpj6+FyW\n"
+			"3S9i2rNzjQ6NGGmAPgPTvWY9aLPn+VmlI4JPxRU1EponDa9g5Ck2s0bnCILqrg0n\n"
+			"CRKwzMZeXtDDPLXldqkQpyfTbcMEvrHxfQIDAQAB\n"
+			"-----END RSA PUBLIC KEY-----");
+		return { kZevoGramServerKey };
 	}
 } // namespace
 
@@ -520,7 +525,7 @@ void DcOptions::constructFromBuiltIn() {
 
 	readBuiltInPublicKeys();
 
-	const auto serverIps = CurrentStaticGramServerIps();
+	const auto serverIps = CurrentZevoGramServerIps();
 	const auto list = isTestMode()
 		? gsl::make_span(kBuiltInDcsTest)
 		: gsl::make_span(kBuiltInDcs).subspan(0);
@@ -531,17 +536,17 @@ void DcOptions::constructFromBuiltIn() {
 				entry.id,
 				flags,
 				serverIp,
-				kStaticGramServerPort,
+				kZevoGramServerPort,
 				{});
 			DEBUG_LOG(("MTP Info: adding built in DC %1 connect option: "
 				"%2:%3"
 				).arg(entry.id
 				).arg(QString::fromStdString(serverIp)
-				).arg(kStaticGramServerPort));
+				).arg(kZevoGramServerPort));
 		}
 	}
 
-	// StaticGram: the self-hosted server has no separate IPv6 endpoint.
+	// ZevoGram: the self-hosted server has no separate IPv6 endpoint.
 }
 
 void DcOptions::startBuiltInServerLookup(not_null<QObject*> context) {
@@ -554,11 +559,11 @@ void DcOptions::reresolveBuiltInServer(not_null<QObject*> context) {
 	}
 	const auto now = crl::now();
 	if (_serverLookupStartedAt
-		&& now - _serverLookupStartedAt < kStaticGramReresolveDebounce) {
+		&& now - _serverLookupStartedAt < kZevoGramReresolveDebounce) {
 		return;
 	}
 	LOG(("MTP Info: server unreachable, resolving %1 again."
-		).arg(kStaticGramServerHost));
+		).arg(kZevoGramServerHost));
 	startServerLookup(context, true);
 }
 
@@ -572,7 +577,7 @@ void DcOptions::startServerLookup(
 	_serverLookupStartedAt = crl::now();
 
 	LOG(("MTP Info: fetching signed TXT %1 via DNS-over-HTTPS."
-		).arg(kStaticGramServerHost));
+		).arg(kZevoGramServerHost));
 	startDohServerLookup(context, afterFailures);
 }
 
@@ -585,7 +590,7 @@ void DcOptions::startDohServerLookup(
 	};
 	const auto state = std::make_shared<State>();
 	const auto manager = new QNetworkAccessManager(context.get());
-	const auto host = QString::fromLatin1(kStaticGramServerHost);
+	const auto host = QString::fromLatin1(kZevoGramServerHost);
 	const auto urls = std::vector<QUrl>{
 		QUrl(QStringLiteral(
 			"https://cloudflare-dns.com/dns-query?name=%1&type=TXT").arg(host)),
@@ -604,7 +609,7 @@ void DcOptions::startDohServerLookup(
 			state->done = true;
 			LOG(("MTP Warning: no correctly signed TXT %1 "
 				"via DNS-over-HTTPS."
-				).arg(kStaticGramServerHost));
+				).arg(kZevoGramServerHost));
 			finishServerLookup(std::string(), afterFailures);
 		}
 		manager->deleteLater();
@@ -628,17 +633,17 @@ void DcOptions::startDohServerLookup(
 					const auto signedIp = details::VerifySignedServerTxt(
 						txt,
 						key,
-						kStaticGramServerPort);
+						kZevoGramServerPort);
 					ip = signedIp.empty()
 						? std::string()
-						: ValidStaticGramServerIp(
+						: ValidZevoGramServerIp(
 							QString::fromStdString(signedIp));
 					if (!ip.empty()) {
 						break;
 					}
 					LOG(("MTP Warning: TXT %1 from %2 rejected "
 						"(bad signature, format or address)."
-						).arg(kStaticGramServerHost
+						).arg(kZevoGramServerHost
 						).arg(reply->url().host()));
 				}
 			}
@@ -646,7 +651,7 @@ void DcOptions::startDohServerLookup(
 			finishOne(ip);
 		});
 	}
-	QTimer::singleShot(kStaticGramDohTimeoutMs, manager, [=] {
+	QTimer::singleShot(kZevoGramDohTimeoutMs, manager, [=] {
 		for (const auto reply : manager->findChildren<QNetworkReply*>()) {
 			if (reply->isRunning()) {
 				reply->abort();
@@ -663,25 +668,25 @@ void DcOptions::finishServerLookup(
 		return;
 	}
 	auto changed = std::vector<DcId>();
-	if (!ip.empty() && (!afterFailures || ip != ResolvedStaticGramServerIp())) {
-		RememberStaticGramServerIp(ip);
+	if (!ip.empty() && (!afterFailures || ip != ResolvedZevoGramServerIp())) {
+		RememberZevoGramServerIp(ip);
 		{
 			WriteLocker lock(this);
-			changed = ReplaceStaticGramServerIp(_data, ip);
+			changed = ReplaceZevoGramServerIp(_data, ip);
 		}
 		LOG(("MTP Info: %1 resolved to %2, %3 DC(s) moved to it."
-			).arg(kStaticGramServerHost
+			).arg(kZevoGramServerHost
 			).arg(QString::fromStdString(ip)
 			).arg(int(changed.size())));
 	} else if (afterFailures) {
 		// Nothing new from DNS: try the reserve IPs alongside again.
 		{
 			WriteLocker lock(this);
-			changed = AddStaticGramFallbackIps(_data);
+			changed = AddZevoGramFallbackIps(_data);
 		}
 		LOG(("MTP Info: no new address for %1, reserve IPs re-added "
 			"to %2 DC(s)."
-			).arg(kStaticGramServerHost
+			).arg(kZevoGramServerHost
 			).arg(int(changed.size())));
 	}
 	for (const auto dcId : changed) {
@@ -720,13 +725,13 @@ void DcOptions::processFromList(
 		ApplyOneOption(data, dcId, flags, ip, port, secret);
 	}
 
-	// StaticGram: the domain is the source of truth for the server address,
+	// ZevoGram: the domain is the source of truth for the server address,
 	// the reserve IPs stay as parallel candidates.
-	const auto resolved = ResolvedStaticGramServerIp();
+	const auto resolved = ResolvedZevoGramServerIp();
 	if (!resolved.empty()) {
-		ReplaceStaticGramServerIp(data, resolved);
+		ReplaceZevoGramServerIp(data, resolved);
 	}
-	AddStaticGramFallbackIps(data);
+	AddZevoGramFallbackIps(data);
 
 	const auto difference = [&] {
 		WriteLocker lock(this);
@@ -1069,13 +1074,13 @@ bool DcOptions::constructFromSerialized(const QByteArray &serialized) {
 		}
 	}
 
-	// StaticGram: saved dc_options may hold an old server address, keep the
+	// ZevoGram: saved dc_options may hold an old server address, keep the
 	// reserve IPs (and the resolved one, if any) as parallel candidates.
-	const auto resolved = ResolvedStaticGramServerIp();
+	const auto resolved = ResolvedZevoGramServerIp();
 	if (!resolved.empty()) {
-		ReplaceStaticGramServerIp(_data, resolved);
+		ReplaceZevoGramServerIp(_data, resolved);
 	}
-	AddStaticGramFallbackIps(_data);
+	AddZevoGramFallbackIps(_data);
 	return true;
 }
 

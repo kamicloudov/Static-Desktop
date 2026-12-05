@@ -1,12 +1,12 @@
 /*
-This file is part of StaticGram Desktop, a fork of Telegram Desktop.
+This file is part of ZevoGram Desktop, a fork of Telegram Desktop.
 
 For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 */
 #include "staticgram/sg_frame_params.h"
 
-namespace StaticGram::FrameParams {
+namespace ZevoGram::FrameParams {
 namespace {
 
 [[nodiscard]] int ParseGlowStrict(const QString &value) {
@@ -199,4 +199,4 @@ QString ToCommand(const QString &style, const Values &values) {
 	return result;
 }
 
-} // namespace StaticGram::FrameParams
+} // namespace ZevoGram::FrameParams

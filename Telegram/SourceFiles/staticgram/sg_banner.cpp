@@ -1,5 +1,5 @@
 /*
-This file is part of StaticGram Desktop, a fork of Telegram Desktop.
+This file is part of ZevoGram Desktop, a fork of Telegram Desktop.
 
 For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -29,7 +29,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include <QtNetwork/QNetworkReply>
 #include <QtNetwork/QNetworkRequest>
 
-namespace StaticGram {
+namespace ZevoGram {
 namespace {
 
 constexpr auto kMaxDownload = qint64(11) * 1024 * 1024;
@@ -477,4 +477,4 @@ void RemoveBanner(
 	});
 }
 
-} // namespace StaticGram
+} // namespace ZevoGram

@@ -3,7 +3,7 @@
 // of MOKAGRAM_NOTICE.md (section 7(b)): keep this notice when copying.
 // mokagram-id: 1e0b9cfd
 // Mokagram: colored icons of the settings rows, taken from a custom emoji
-// set (moved out of the removed «Кастомизация» box by StaticGram).
+// set (moved out of the removed «Кастомизация» box by ZevoGram).
 #pragma once
 
 #include "base/basic_types.h"

@@ -1,5 +1,5 @@
 /*
-This file is part of StaticGram Desktop, a fork of Telegram Desktop.
+This file is part of ZevoGram Desktop, a fork of Telegram Desktop.
 
 For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -26,7 +26,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include <QtWidgets/QApplication>
 #include <QtWidgets/QWidget>
 
-namespace StaticGram {
+namespace ZevoGram {
 namespace {
 
 constexpr auto kRefreshInterval = crl::time(60 * 1000);
@@ -509,4 +509,4 @@ void PaintPeerAvatarFrame(
 	}
 }
 
-} // namespace StaticGram
+} // namespace ZevoGram

@@ -18,8 +18,8 @@ namespace Core {
 bool UpdaterDisabled();
 void SetUpdaterDisabledAtStartup();
 
-// StaticGram: a mandatory release announced by our update feed, it blocks
-// the app with the "update StaticGram" box (see staticgram/sg_update.h).
+// ZevoGram: a mandatory release announced by our update feed, it blocks
+// the app with the "update ZevoGram" box (see staticgram/sg_update.h).
 struct ForcedUpdate {
 	int version = 0; // AppVersion of the release that gets installed.
 	QString versionName;

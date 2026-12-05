@@ -1,5 +1,5 @@
 /*
-This file is part of StaticGram Desktop, a fork of Telegram Desktop.
+This file is part of ZevoGram Desktop, a fork of Telegram Desktop.
 
 For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -34,7 +34,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 #include <QtWidgets/QApplication>
 
-namespace StaticGram::Money {
+namespace ZevoGram::Money {
 namespace {
 
 constexpr auto kDefaultScale = 0.231; // Android SGCardStickers.
@@ -1101,4 +1101,4 @@ void ShowCardEditor(
 	}, controller->lifetime());
 }
 
-} // namespace StaticGram::Money
+} // namespace ZevoGram::Money

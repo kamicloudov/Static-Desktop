@@ -156,9 +156,9 @@ protected:
 
 private:
 	[[nodiscard]] bool clipTouchesRoundedCorners(const QRect &clip) const;
-	// StaticGram: the profile banner of a badge holder behind the header.
+	// ZevoGram: the profile banner of a badge holder behind the header.
 	[[nodiscard]] QImage staticGramBannerImage() const;
-	[[nodiscard]] bool paintStaticGramBanner(
+	[[nodiscard]] bool paintZevoGramBanner(
 		QPainter &p,
 		const QRect &clip);
 	void paintEdges(

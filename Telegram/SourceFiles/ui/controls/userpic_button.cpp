@@ -660,7 +660,7 @@ void UserpicButton::paintEvent(QPaintEvent *e) {
 		}
 		paintUserpicFrame(p, photoPosition);
 		if (_staticGramFrame) {
-			StaticGram::PaintPeerAvatarFrame(
+			ZevoGram::PaintPeerAvatarFrame(
 				p,
 				_peer,
 				QRectF(
@@ -1091,7 +1091,7 @@ void UserpicButton::showSavedMessagesOnSelf(bool enabled) {
 	}
 }
 
-void UserpicButton::showStaticGramFrame(bool enabled) {
+void UserpicButton::showZevoGramFrame(bool enabled) {
 	if (_staticGramFrame == enabled) {
 		return;
 	}

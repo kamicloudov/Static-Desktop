@@ -1,5 +1,5 @@
 /*
-This file is part of StaticGram Desktop, a fork of Telegram Desktop.
+This file is part of ZevoGram Desktop, a fork of Telegram Desktop.
 
 For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -10,7 +10,7 @@ namespace Main {
 class Session;
 } // namespace Main
 
-namespace StaticGram {
+namespace ZevoGram {
 
 // Profile banners (Android ProfileBanners / ProfileBannerUpload): a badge
 // holder's picture or short video behind the profile header. The public
@@ -44,4 +44,4 @@ void RemoveBanner(
 	not_null<Main::Session*> session,
 	Fn<void(QString)> done);
 
-} // namespace StaticGram
+} // namespace ZevoGram

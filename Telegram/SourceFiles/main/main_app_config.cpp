@@ -280,7 +280,7 @@ QString AppConfig::oldWalletBotUsername() const {
 }
 
 bool AppConfig::walletAvailable() const {
-	// StaticGram: the network has no client-side TON wallet (wallet.*,
+	// ZevoGram: the network has no client-side TON wallet (wallet.*,
 	// toncenter.*), GRAM is a server-side balance. Keep the upstream
 	// wallet UI hidden no matter what the server config says.
 	return false;

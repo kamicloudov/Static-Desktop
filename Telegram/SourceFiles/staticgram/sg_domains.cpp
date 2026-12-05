@@ -1,5 +1,5 @@
 /*
-This file is part of StaticGram Desktop, a fork of Telegram Desktop.
+This file is part of ZevoGram Desktop, a fork of Telegram Desktop.
 
 For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -45,10 +45,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include <QtGui/QCursor>
 #include <QtGui/QGuiApplication>
 
-namespace StaticGram::Domains {
+namespace ZevoGram::Domains {
 namespace {
 
-using namespace StaticGram::BoxParts;
+using namespace ZevoGram::BoxParts;
 
 constexpr auto kCheckDelay = crl::time(400);
 constexpr auto kMintPollInterval = crl::time(3000);
@@ -2061,4 +2061,4 @@ void ShowDomainsBox(not_null<Window::SessionController*> controller) {
 	controller->show(Box(DomainsBox, controller));
 }
 
-} // namespace StaticGram::Domains
+} // namespace ZevoGram::Domains

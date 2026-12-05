@@ -1,5 +1,5 @@
 /*
-This file is part of StaticGram Desktop, a fork of Telegram Desktop.
+This file is part of ZevoGram Desktop, a fork of Telegram Desktop.
 
 For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -19,11 +19,11 @@ namespace Window {
 class SessionController;
 } // namespace Window
 
-// StaticGram «Money» (Android ui/Wallet/SGCardsController, SGFiat,
+// ZevoGram «Money» (Android ui/Wallet/SGCardsController, SGFiat,
 // SGAmounts): GRAM and Stars balances, wallet cards (sgcard.*) and the
 // transfers (gramwallet.send, sgcard.sendStars) of our own server. The
 // upstream client-side TON wallet is not used.
-namespace StaticGram::Money {
+namespace ZevoGram::Money {
 
 enum class Kind {
 	Gram = 0,
@@ -113,7 +113,7 @@ void Send(
 [[nodiscard]] QString ErrorText(const QString &type);
 
 struct NftItem {
-	QString address; // The NFT item address on the StaticGram chain.
+	QString address; // The NFT item address on the ZevoGram chain.
 	QString name;
 	std::optional<Data::StarGift> gift; // Unique gifts only.
 };
@@ -128,7 +128,7 @@ void LoadNfts(
 	Fn<void(NftSlice)> done,
 	Fn<void()> fail);
 
-// gramwallet.sendToAddress: GRAM to a StaticGram wallet address (UQ…, EQ…,
+// gramwallet.sendToAddress: GRAM to a ZevoGram wallet address (UQ…, EQ…,
 // 0:<hex>) or a name.ton domain, both resolved by the server.
 void SendToAddress(
 	not_null<Main::Session*> session,
@@ -189,7 +189,7 @@ void SaveCard(
 	Fn<void()> done,
 	Fn<void(QString)> fail);
 
-// Android SGCards.openBot: the cards are bought in @StaticGramApp.
+// Android SGCards.openBot: the cards are bought in @ZevoGramApp.
 void OpenCardsPurchase(not_null<Window::SessionController*> controller);
 
-} // namespace StaticGram::Money
+} // namespace ZevoGram::Money

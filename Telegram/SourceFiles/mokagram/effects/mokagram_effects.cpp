@@ -749,7 +749,7 @@ void PlayDelete(
 }
 
 
-// StaticGram: the mokaGram startup logo overlay and the animated chat
+// ZevoGram: the mokaGram startup logo overlay and the animated chat
 // wallpaper from a local file are removed; only the delete animation stays.
 void PlayStartup(not_null<QWidget*>) {
 }

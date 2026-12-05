@@ -7,7 +7,7 @@
 
 #include "mokagram/settings/mokagram_settings.h"
 
-// StaticGram: only the built-in look is kept. Custom bubble colors, the
+// ZevoGram: only the built-in look is kept. Custom bubble colors, the
 // "select 3000 messages" option and the music player extras are removed.
 
 namespace Mokagram::Appearance {

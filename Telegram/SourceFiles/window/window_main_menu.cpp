@@ -347,11 +347,11 @@ MainMenu::MainMenu(
 	this,
 	st::settingsInfoPeerBadge,
 	&controller->session(),
-	Info::Profile::StaticGramBadgeForPeer(controller->session().user()),
+	Info::Profile::ZevoGramBadgeForPeer(controller->session().user()),
 	nullptr,
 	[=] { return controller->isGifPausedAtLeastFor(GifPauseReason::Layer); },
 	kPlayStatusLimit,
-	Info::Profile::BadgeType::StaticGram))
+	Info::Profile::BadgeType::ZevoGram))
 , _scroll(this, st::defaultSolidScroll)
 , _inner(_scroll->setOwnedWidget(
 	object_ptr<Ui::VerticalLayout>(_scroll.data())))
@@ -411,8 +411,8 @@ MainMenu::MainMenu(
 	parentResized();
 
 	_telegram->setMarkedText(tr::link(
-		u"StaticGram Desktop"_q,
-		u"https://dl.staticgram.top/"_q));
+		u"ZevoGram Desktop"_q,
+		u"https://zevo.me/"_q));
 	_telegram->setLinksTrusted();
 	// The canary version is too long for the "Version {version}" form.
 	_version->setMarkedText(
@@ -447,7 +447,7 @@ MainMenu::MainMenu(
 		update();
 	}, lifetime());
 	_staticGramBadge->setPremiumClickCallback([=] {
-		StaticGram::ShowBadgeBox(_controller);
+		ZevoGram::ShowBadgeBox(_controller);
 	});
 	_badge->setPremiumClickCallback([=] {
 		chooseEmojiStatus();
@@ -520,7 +520,7 @@ void MainMenu::moveBadge() {
 		_name.maxWidth(),
 		std::max(width() - 2 * st::mainMenuCoverNameLeft - 2 * badges, 0));
 	auto left = (width() + nameWidth) / 2;
-	// StaticGram: name [emoji status] [exteraStatic badge].
+	// ZevoGram: name [emoji status] [exteraStatic badge].
 	for (const auto badge : { _badge.get(), _staticGramBadge.get() }) {
 		if (const auto widget = badge->widget()) {
 			left += st::semiboldFont->spacew;
@@ -788,7 +788,7 @@ void MainMenu::setupMenu() {
 		)->setClickedCallback([=] {
 			controller->showPeerHistory(controller->session().user());
 		});
-		// StaticGram: «Money» opens our GRAM / Stars panel, the upstream
+		// ZevoGram: «Money» opens our GRAM / Stars panel, the upstream
 		// client-side wallet stays off (walletAvailable() is false).
 		const auto wallet = _menu->add(
 			object_ptr<Ui::SlideWrap<Ui::SettingsButton>>(
@@ -806,7 +806,7 @@ void MainMenu::setupMenu() {
 			rowStyle);
 		wallet->toggle(true, anim::type::instant);
 		wallet->entity()->setClickedCallback([=] {
-			StaticGram::Money::ShowMoneyBox(controller);
+			ZevoGram::Money::ShowMoneyBox(controller);
 		});
 	} else {
 		addAction(

@@ -1,6 +1,6 @@
-# StaticGram Desktop
+# ZevoGram Desktop
 
-Desktop client of the StaticGram network, based on
+Desktop client of the ZevoGram network, based on
 [Telegram Desktop](https://github.com/telegramdesktop/tdesktop)
 (GPL-3.0 with the OpenSSL exception).
 

@@ -422,7 +422,7 @@ int main(int argc, char *argv[]) {
 		}
 	}
 	if (exeName.empty() || exeName.find('/') != string::npos) {
-		exeName = "StaticGram";
+		exeName = "ZevoGram";
 	}
 	openLog();
 
@@ -539,7 +539,7 @@ int main(int argc, char *argv[]) {
 			return 1;
 		}
 
-		writeLog("Executed StaticGram, closing log and quitting..");
+		writeLog("Executed ZevoGram, closing log and quitting..");
 	}
 
 	closeLog();

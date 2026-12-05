@@ -1,7 +1,7 @@
 name: Linux.
 
 on:
-  # StaticGram: manual runs only (one build per release, Actions minutes).
+  # ZevoGram: manual runs only (one build per release, Actions minutes).
   workflow_dispatch:
 
 jobs:
@@ -84,7 +84,7 @@ jobs:
           rm -rf ${{ runner.temp }}/.buildx-cache
           mv ${{ runner.temp }}/.buildx-cache{-new,}
 
-      # StaticGram: save the Libraries cache right away, a client build that
+      # ZevoGram: save the Libraries cache right away, a client build that
       # hits the 6 h limit must not lose 4 h of Libraries.
       - name: Save Libraries cache now.
         if: steps.cache-libs.outputs.cache-hit != 'true'
@@ -112,7 +112,7 @@ jobs:
             DEFINE="-D ${{ matrix.defines }}=ON"
             echo Define from matrix: $DEFINE
           fi
-          echo "ARTIFACT_NAME=StaticGram-Linux-x64" >> $GITHUB_ENV
+          echo "ARTIFACT_NAME=ZevoGram-Linux-x64" >> $GITHUB_ENV
 
           ccache -z
 
@@ -170,40 +170,40 @@ jobs:
         run: |
           set -e
           mkdir -p dist
-          cp out/Release/Telegram dist/StaticGram
-          strip dist/StaticGram || true
-          chmod 755 dist/StaticGram
+          cp out/Release/Telegram dist/ZevoGram
+          strip dist/ZevoGram || true
+          chmod 755 dist/ZevoGram
 
           # Plain tarball with the binary and the Updater next to it: this
           # install updates itself in place (sg-desktop-sign-update.sh packs
           # both files from this tarball). The AppImage can't, no Updater.
-          mkdir -p tarball/StaticGram
-          cp dist/StaticGram tarball/StaticGram/
-          cp out/Release/Updater tarball/StaticGram/Updater
-          strip tarball/StaticGram/Updater || true
-          chmod 755 tarball/StaticGram/Updater
-          tar -C tarball -czf dist/StaticGram-Linux-x64.tar.gz StaticGram
+          mkdir -p tarball/ZevoGram
+          cp dist/ZevoGram tarball/ZevoGram/
+          cp out/Release/Updater tarball/ZevoGram/Updater
+          strip tarball/ZevoGram/Updater || true
+          chmod 755 tarball/ZevoGram/Updater
+          tar -C tarball -czf dist/ZevoGram-Linux-x64.tar.gz ZevoGram
 
           # AppDir: the binary is self-contained (static Qt, glibc 2.28),
           # system libraries are picked up at runtime like the official build.
-          APPDIR=$PWD/StaticGram.AppDir
+          APPDIR=$PWD/ZevoGram.AppDir
           mkdir -p $APPDIR/usr/bin $APPDIR/usr/share/applications
-          cp dist/StaticGram $APPDIR/usr/bin/StaticGram
+          cp dist/ZevoGram $APPDIR/usr/bin/ZevoGram
           for s in 16 32 48 64 128 256 512; do
             d=$APPDIR/usr/share/icons/hicolor/${s}x${s}/apps
             mkdir -p $d
-            cp Telegram/Resources/art/icon${s}.png $d/StaticGram.png
+            cp Telegram/Resources/art/icon${s}.png $d/ZevoGram.png
           done
-          cp Telegram/Resources/art/icon256.png $APPDIR/StaticGram.png
-          ln -sf StaticGram.png $APPDIR/.DirIcon
-          cat > $APPDIR/usr/share/applications/StaticGram.desktop <<'EOF'
+          cp Telegram/Resources/art/icon256.png $APPDIR/ZevoGram.png
+          ln -sf ZevoGram.png $APPDIR/.DirIcon
+          cat > $APPDIR/usr/share/applications/ZevoGram.desktop <<'EOF'
           [Desktop Entry]
-          Name=StaticGram
-          Comment=StaticGram messenger
-          Exec=StaticGram -- %u
-          Icon=StaticGram
+          Name=ZevoGram
+          Comment=ZevoGram messenger
+          Exec=ZevoGram -- %u
+          Icon=ZevoGram
           Terminal=false
-          StartupWMClass=StaticGram
+          StartupWMClass=ZevoGram
           Type=Application
           Categories=Chat;Network;InstantMessaging;Qt;
           MimeType=x-scheme-handler/sg;
@@ -211,18 +211,18 @@ jobs:
           SingleMainWindow=true
           X-GNOME-UsesNotifications=true
           EOF
-          cp $APPDIR/usr/share/applications/StaticGram.desktop $APPDIR/StaticGram.desktop
+          cp $APPDIR/usr/share/applications/ZevoGram.desktop $APPDIR/ZevoGram.desktop
           cat > $APPDIR/AppRun <<'EOF'
           #!/bin/sh
           HERE="$(dirname "$(readlink -f "$0")")"
-          exec "$HERE/usr/bin/StaticGram" "$@"
+          exec "$HERE/usr/bin/ZevoGram" "$@"
           EOF
           chmod 755 $APPDIR/AppRun
 
           curl -sSL -o appimagetool https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
           chmod +x appimagetool
-          ARCH=x86_64 APPIMAGE_EXTRACT_AND_RUN=1 ./appimagetool --no-appstream $APPDIR dist/StaticGram-x86_64.AppImage
-          chmod 755 dist/StaticGram-x86_64.AppImage
+          ARCH=x86_64 APPIMAGE_EXTRACT_AND_RUN=1 ./appimagetool --no-appstream $APPDIR dist/ZevoGram-x86_64.AppImage
+          chmod 755 dist/ZevoGram-x86_64.AppImage
           ls -la dist
           sha256sum dist/*
 
@@ -230,20 +230,20 @@ jobs:
         if: env.UPLOAD_ARTIFACT == 'true'
         run: |
           cd dist
-          APPIMAGE_EXTRACT_AND_RUN=1 QT_QPA_PLATFORM=offscreen timeout 20 ./StaticGram-x86_64.AppImage --version || echo "exit $?"
+          APPIMAGE_EXTRACT_AND_RUN=1 QT_QPA_PLATFORM=offscreen timeout 20 ./ZevoGram-x86_64.AppImage --version || echo "exit $?"
 
       - uses: actions/upload-artifact@v7
         if: env.UPLOAD_ARTIFACT == 'true'
         name: Upload AppImage.
         with:
-          name: StaticGram-x86_64.AppImage
-          path: dist/StaticGram-x86_64.AppImage
+          name: ZevoGram-x86_64.AppImage
+          path: dist/ZevoGram-x86_64.AppImage
           retention-days: 7
 
       - uses: actions/upload-artifact@v7
         if: env.UPLOAD_ARTIFACT == 'true'
         name: Upload tarball.
         with:
-          name: StaticGram-Linux-x64.tar.gz
-          path: dist/StaticGram-Linux-x64.tar.gz
+          name: ZevoGram-Linux-x64.tar.gz
+          path: dist/ZevoGram-Linux-x64.tar.gz
           retention-days: 7

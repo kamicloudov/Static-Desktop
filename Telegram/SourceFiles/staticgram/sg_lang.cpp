@@ -1,5 +1,5 @@
 /*
-This file is part of StaticGram Desktop, a fork of Telegram Desktop.
+This file is part of ZevoGram Desktop, a fork of Telegram Desktop.
 
 For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -14,7 +14,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include <QtCore/QHash>
 #include <QtCore/QRegularExpression>
 
-namespace StaticGram {
+namespace ZevoGram {
 namespace {
 
 struct Phrase {
@@ -22,7 +22,7 @@ struct Phrase {
 	const char *value = nullptr;
 };
 
-// Russian for the StaticGram keys, used while the cloud language pack does
+// Russian for the ZevoGram keys, used while the cloud language pack does
 // not have them (the same texts as the Android values-ru).
 constexpr auto kRussian = std::to_array<Phrase>({
 	{ "lng_sg_badge_title", "exteraStatic бейдж" },
@@ -41,13 +41,13 @@ constexpr auto kRussian = std::to_array<Phrase>({
 	{ "lng_sg_badge_saved", "Бейдж обновлён." },
 	{ "lng_sg_badge_save_error", "Не удалось обновить бейдж: {reason}" },
 	{ "lng_sg_badge_unknown_error", "неизвестная ошибка" },
-	{ "lng_sg_badge_supporter", "{name} поддержал(а) StaticGram и получил(а) бейдж." },
-	{ "lng_sg_badge_developer", "{name} — разработчик StaticGram." },
-	{ "lng_sg_badge_sheet_title", "Поддержать StaticGram" },
+	{ "lng_sg_badge_supporter", "{name} поддержал(а) ZevoGram и получил(а) бейдж." },
+	{ "lng_sg_badge_developer", "{name} — разработчик ZevoGram." },
+	{ "lng_sg_badge_sheet_title", "Поддержать ZevoGram" },
 	{ "lng_sg_badge_sheet_info", "Поддерживая проект, вы получаете уникальный бейдж рядом с именем, который видят все." },
 	{ "lng_sg_badge_step1_title", "Выберите бейдж" },
 	{ "lng_sg_badge_step1_info", "Бейдж — {supporter}. Кастомный со своим эмодзи и подписью — {custom}. Улучшение — {upgrade}." },
-	{ "lng_sg_badge_step2_title", "Оплатите в @StaticGramApp" },
+	{ "lng_sg_badge_step2_title", "Оплатите в @ZevoGramApp" },
 	{ "lng_sg_badge_step2_info", "СБП, Stars или TON — подтверждение присылать не нужно." },
 	{ "lng_sg_badge_step3_title", "Получите бейдж" },
 	{ "lng_sg_badge_step3_info", "Бейдж выдаётся автоматически и виден всем. Кастомный можно менять в настройках «exteraStatic бейдж»." },
@@ -211,16 +211,16 @@ constexpr auto kRussian = std::to_array<Phrase>({
 	{ "lng_sg_money_address_explain", "Вставьте адрес кошелька или введите имя.ton или @username" },
 	{ "lng_sg_money_address_valid", "Адрес кошелька" },
 	{ "lng_sg_money_address_domain", "Домен имя.ton" },
-	{ "lng_sg_money_address_username", "Юзернейм StaticGram" },
+	{ "lng_sg_money_address_username", "Юзернейм ZevoGram" },
 	{ "lng_sg_money_external_unsupported", "Перевод на внешние адреса пока недоступен" },
 	{ "lng_sg_nft_collectible", "Коллекционный предмет" },
 	{ "lng_sg_nft_open", "Открыть" },
 	{ "lng_sg_nft_transfer", "Передать" },
 	{ "lng_sg_nft_transfer_title", "Передать NFT" },
 	{ "lng_sg_nft_transfer_to_user", "Передать пользователю" },
-	{ "lng_sg_nft_transfer_to_user_text", "Передать {name} пользователю {user}? NFT попадёт в его кошелёк StaticGram." },
+	{ "lng_sg_nft_transfer_to_user_text", "Передать {name} пользователю {user}? NFT попадёт в его кошелёк ZevoGram." },
 	{ "lng_sg_nft_transfer_to_address", "Отправить на адрес" },
-	{ "lng_sg_nft_transfer_to_address_text", "Отправить {name} на этот адрес? Если адрес вне StaticGram, NFT покинет StaticGram." },
+	{ "lng_sg_nft_transfer_to_address_text", "Отправить {name} на этот адрес? Если адрес вне ZevoGram, NFT покинет ZevoGram." },
 	{ "lng_sg_nft_address_hint", "Адрес кошелька" },
 	{ "lng_sg_nft_send", "Отправить" },
 	{ "lng_sg_nft_sent", "NFT отправлен" },
@@ -232,7 +232,7 @@ constexpr auto kRussian = std::to_array<Phrase>({
 	{ "lng_sg_nft_returned_to_profile", "Подарок возвращается в профиль" },
 	{ "lng_sg_nft_move", "Перенести" },
 	{ "lng_sg_nft_move_to_wallet", "Перенести в кошелёк" },
-	{ "lng_sg_nft_move_to_wallet_text", "Перенести подарок в кошелёк StaticGram? Он станет NFT в блокчейне StaticGram." },
+	{ "lng_sg_nft_move_to_wallet_text", "Перенести подарок в кошелёк ZevoGram? Он станет NFT в блокчейне ZevoGram." },
 	{ "lng_sg_nft_moved_to_wallet", "Подарок перенесён в кошелёк" },
 	{ "lng_sg_nft_keep_on_profile", "Оставить на странице профиля" },
 	{ "lng_sg_nft_copy_address", "Скопировать адрес" },
@@ -259,13 +259,13 @@ constexpr auto kRussian = std::to_array<Phrase>({
 	{ "lng_sg_card_no_stickers", "Нет статичных стикеров. Добавьте наборы стикеров, чтобы ставить их на карту." },
 	{ "lng_sg_card_save", "Сохранить" },
 	{ "lng_sg_card_saved", "Карточка сохранена" },
-	{ "lng_sg_card_error_not_purchased", "Карточки ещё не куплены. Купить можно в @StaticGramApp." },
+	{ "lng_sg_card_error_not_purchased", "Карточки ещё не куплены. Купить можно в @ZevoGramApp." },
 	{ "lng_sg_card_error_too_many", "На карте помещается не больше {max} стикеров." },
 	{ "lng_sg_card_error_animated", "Анимированные и видеостикеры нельзя ставить на карту." },
 	{ "lng_sg_card_error_gift", "Один из подарков вам больше не принадлежит." },
-	{ "lng_sg_cards_promo_title", "Карточки StaticGram" },
+	{ "lng_sg_cards_promo_title", "Карточки ZevoGram" },
 	{ "lng_sg_cards_promo_text", "Показывайте баланс GRAM и Stars в профиле в виде карточек. Окрасьте их любым своим уникальным подарком и украсьте подарками и стикерами." },
-	{ "lng_sg_cards_promo_button", "Купить в @StaticGramApp" },
+	{ "lng_sg_cards_promo_button", "Купить в @ZevoGramApp" },
 	// p-misc: .ton domains, support badge number / transfer, official proxies.
 	{ "lng_sg_dns_title", "Домены .ton" },
 	{ "lng_sg_dns_intro", "Короткое имя вместо адреса кошелька. Оплата один раз в GRAM, домен ваш навсегда." },
@@ -283,8 +283,8 @@ constexpr auto kRussian = std::to_array<Phrase>({
 	{ "lng_sg_dns_my_empty_hint", "Найдите свободное имя выше и купите его за GRAM" },
 	{ "lng_sg_dns_my_error", "Не удалось загрузить домены" },
 	{ "lng_sg_dns_loading", "Загрузка…" },
-	{ "lng_sg_dns_buy_text", "NFT домена попадёт в ваш кошелёк StaticGram. Оплата с баланса GRAM." },
-	{ "lng_sg_dns_buy_listed_text", "Домен перейдёт в ваш кошелёк StaticGram. Оплата с баланса GRAM." },
+	{ "lng_sg_dns_buy_text", "NFT домена попадёт в ваш кошелёк ZevoGram. Оплата с баланса GRAM." },
+	{ "lng_sg_dns_buy_listed_text", "Домен перейдёт в ваш кошелёк ZevoGram. Оплата с баланса GRAM." },
 	{ "lng_sg_dns_price", "Цена" },
 	{ "lng_sg_dns_balance", "Ваш баланс" },
 	{ "lng_sg_dns_term", "Срок" },
@@ -363,27 +363,27 @@ constexpr auto kRussian = std::to_array<Phrase>({
 	{ "lng_sg_badge_transfer_cooldown", "Следующая передача будет доступна **{date}**" },
 	{ "lng_sg_badge_transfer_failed", "Не удалось передать значок. Попробуйте позже." },
 	{ "lng_sg_badge_transfer_has_badge", "У этого аккаунта уже есть значок" },
-	{ "lng_sg_badge_peer_title", "**{name}** поддерживает StaticGram" },
+	{ "lng_sg_badge_peer_title", "**{name}** поддерживает ZevoGram" },
 	{ "lng_sg_badge_peer_subtitle", "Поддержавшие получают:" },
 	{ "lng_sg_badge_perk_badge", "Номерной значок" },
-	{ "lng_sg_badge_perk_badge_info", "Значок с вашим номером рядом с именем, его видят все в StaticGram." },
+	{ "lng_sg_badge_perk_badge_info", "Значок с вашим номером рядом с именем, его видят все в ZevoGram." },
 	{ "lng_sg_badge_perk_builds", "Ранние сборки" },
 	{ "lng_sg_badge_perk_builds_info", "Закрытый канал с тестовыми версиями до их выхода." },
 	{ "lng_sg_badge_perk_regdate", "Даты регистрации" },
 	{ "lng_sg_badge_perk_regdate_info", "Более точные даты создания аккаунтов в профилях." },
 	{ "lng_sg_badge_how_to_get", "Как получить" },
 	{ "lng_sg_badge_got_it", "Понятно" },
-	{ "lng_sg_proxy_official_header", "Официальные прокси StaticGram" },
-	{ "lng_sg_proxy_official_info", "Работают с сетью StaticGram. Прокси из Telegram с нашим сервером не работают." },
+	{ "lng_sg_proxy_official_header", "Официальные прокси ZevoGram" },
+	{ "lng_sg_proxy_official_info", "Работают с сетью ZevoGram. Прокси из Telegram с нашим сервером не работают." },
 	{ "lng_sg_proxy_official", "Официальный" },
-	{ "lng_sg_proxy_not_for_sg", "Этот прокси сделан для Telegram и, скорее всего, не будет работать со StaticGram. Используйте официальные прокси StaticGram или SOCKS5." },
+	{ "lng_sg_proxy_not_for_sg", "Этот прокси сделан для Telegram и, скорее всего, не будет работать со ZevoGram. Используйте официальные прокси ZevoGram или SOCKS5." },
 	// p-misc end
 	// ota
-	{ "lng_sg_update_title", "Обновите StaticGram" },
-	{ "lng_sg_update_forced_text", "Эта версия StaticGram больше не поддерживается. Установите версию {version}, чтобы продолжить." },
+	{ "lng_sg_update_title", "Обновите ZevoGram" },
+	{ "lng_sg_update_forced_text", "Эта версия ZevoGram больше не поддерживается. Установите версию {version}, чтобы продолжить." },
 	{ "lng_sg_update_checking", "Проверяем обновления…" },
 	{ "lng_sg_update_downloading", "Загрузка обновления… {percent}" },
-	{ "lng_sg_update_ready", "Обновление загружено. Перезапустите StaticGram, чтобы установить его." },
+	{ "lng_sg_update_ready", "Обновление загружено. Перезапустите ZevoGram, чтобы установить его." },
 	{ "lng_sg_update_failed", "Не удалось загрузить обновление. Повторите попытку или скачайте новую версию с сайта." },
 	{ "lng_sg_update_manual", "Скачайте новую версию с сайта и установите её." },
 	{ "lng_sg_update_restart", "Перезапустить" },
@@ -447,7 +447,7 @@ constexpr auto kRussian = std::to_array<Phrase>({
 // Links (telegram.org, t.me) are lowercase and stay untouched.
 [[nodiscard]] QString Rebrand(QString value) {
 	if (value.contains(u"Telegram"_q)) {
-		value.replace(u"Telegram"_q, u"StaticGram"_q);
+		value.replace(u"Telegram"_q, u"ZevoGram"_q);
 	}
 	if (value.contains(u"TON"_q)) {
 		static const auto ton = QRegularExpression(u"\\bTON\\b"_q);
@@ -469,4 +469,4 @@ QString LangValue(ushort key, QString value) {
 	return i.value();
 }
 
-} // namespace StaticGram
+} // namespace ZevoGram

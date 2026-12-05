@@ -58,7 +58,7 @@ TransferMessages::TransferMessages(not_null<Main::Session*> session)
 	_session->data().newItemAdded(
 	) | rpl::filter([=](not_null<HistoryItem*> item) {
 		return item->Has<HistoryServiceGramTransfer>()
-			// StaticGram: no upstream wallet, no wallet suggestion to load.
+			// ZevoGram: no upstream wallet, no wallet suggestion to load.
 			&& _session->appConfig().walletAvailable()
 			&& !IsClientMsgId(item->id)
 			&& !_session->promoSuggestions().current(

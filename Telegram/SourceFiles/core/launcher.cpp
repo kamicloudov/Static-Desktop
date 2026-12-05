@@ -344,10 +344,10 @@ void Launcher::init() {
 	initQtMessageLogging();
 
 #ifdef Q_OS_LINUX
-	// StaticGram: own data dir (~/.local/share/StaticGram) and own
+	// ZevoGram: own data dir (~/.local/share/ZevoGram) and own
 	// single-instance socket, so we never share tdata with or get
 	// swallowed by an installed Telegram Desktop.
-	QApplication::setApplicationName(u"StaticGram"_q);
+	QApplication::setApplicationName(u"ZevoGram"_q);
 #else // Q_OS_LINUX
 	QApplication::setApplicationName(u"TelegramDesktop"_q);
 #endif // !Q_OS_LINUX
@@ -588,7 +588,7 @@ QByteArray Launcher::instanceHash() const {
 			hashMd5Hex(d.constData(), d.size(), h.data());
 		} else {
 #ifdef Q_OS_LINUX
-			// StaticGram: an AppImage runs from a random mount point,
+			// ZevoGram: an AppImage runs from a random mount point,
 			// hash the stable .AppImage path instead.
 			const auto appimage = qEnvironmentVariable("APPIMAGE");
 			const auto f = QFile::encodeName(appimage.isEmpty()

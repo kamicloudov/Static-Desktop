@@ -1917,11 +1917,11 @@ bool ResolveOAuth(
 	return true;
 }
 
-bool ShowStaticGramUpdate(
+bool ShowZevoGramUpdate(
 		Window::SessionController *controller,
 		const Match &match,
 		const QVariant &context) {
-	// StaticGram: sg://update opens the update check (Android
+	// ZevoGram: sg://update opens the update check (Android
 	// sg://update opens the in-app update check): Settings > Advanced
 	// shows the progress, the check starts right away.
 	if (!controller) {
@@ -1936,9 +1936,9 @@ bool ShowStaticGramUpdate(
 	return true;
 }
 
-// StaticGram: sg://<id> and sg://user?id=<id> open that profile; an id the
+// ZevoGram: sg://<id> and sg://user?id=<id> open that profile; an id the
 // app has not seen yet is looked up on the server (access hash 0).
-bool ShowStaticGramProfile(
+bool ShowZevoGramProfile(
 		Window::SessionController *controller,
 		const Match &match,
 		const QVariant &context) {
@@ -1987,11 +1987,11 @@ bool ShowStaticGramProfile(
 	return true;
 }
 
-bool ShowStaticGramSettings(
+bool ShowZevoGramSettings(
 		Window::SessionController *controller,
 		const Match &match,
 		const QVariant &context) {
-	// StaticGram: exteraGram settings links (sg://staticSettings?s=badge,
+	// ZevoGram: exteraGram settings links (sg://staticSettings?s=badge,
 	// t.me/exteraSettings?s=badge) open the exteraStatic badge settings.
 	if (!controller) {
 		return false;
@@ -2001,20 +2001,20 @@ bool ShowStaticGramSettings(
 		qthelp::UrlParamNameTransform::ToLower);
 	const auto alias = params.value(u"s"_q).toLower();
 	if (alias.isEmpty() || alias == u"badge"_q) {
-		StaticGram::ShowBadgeBox(controller);
+		ZevoGram::ShowBadgeBox(controller);
 	} else if (alias == u"avatarframe"_q || alias == u"frame"_q) {
-		StaticGram::ShowFrameBox(controller);
+		ZevoGram::ShowFrameBox(controller);
 	} else if (alias == u"banner"_q || alias == u"profilebanner"_q) {
-		StaticGram::ShowBannerBox(controller);
+		ZevoGram::ShowBannerBox(controller);
 	} else {
 		controller->showSettings();
 	}
 	return true;
 }
 
-// StaticGram: sg://card?id=<uid>&kind=<0|1> opens that user's money cards
+// ZevoGram: sg://card?id=<uid>&kind=<0|1> opens that user's money cards
 // (Android SGCards.parseCardLink).
-bool ShowStaticGramCard(
+bool ShowZevoGramCard(
 		Window::SessionController *controller,
 		const Match &match,
 		const QVariant &context) {
@@ -2030,12 +2030,12 @@ bool ShowStaticGramCard(
 		return false;
 	}
 	Core::App().hideMediaView();
-	StaticGram::Money::ShowCardSheetById(
+	ZevoGram::Money::ShowCardSheetById(
 		controller,
 		bare,
 		((params.value(u"kind"_q) == u"1"_q)
-			? StaticGram::Money::Kind::Stars
-			: StaticGram::Money::Kind::Gram));
+			? ZevoGram::Money::Kind::Stars
+			: ZevoGram::Money::Kind::Gram));
 	return true;
 }
 
@@ -2175,23 +2175,23 @@ const std::vector<LocalUrlHandler> &LocalUrlHandlers() {
 		},
 		{
 			u"^update/?(\\?(.*))?(#|$)"_q,
-			ShowStaticGramUpdate
+			ShowZevoGramUpdate
 		},
 		{
 			u"^(staticsettings|exterasettings|extera|static)/?(\\?(.*))?(#|$)"_q,
-			ShowStaticGramSettings
+			ShowZevoGramSettings
 		},
 		{
 			u"^card/?\\?(.+?)(#|$)"_q,
-			ShowStaticGramCard
+			ShowZevoGramCard
 		},
 		{
 			u"^(\\d{1,19})/?(#|$)"_q,
-			ShowStaticGramProfile
+			ShowZevoGramProfile
 		},
 		{
 			u"^user/?\\?()(.+?)(#|$)"_q,
-			ShowStaticGramProfile
+			ShowZevoGramProfile
 		},
 		{
 			u"^([^\\?]+)(\\?|#|$)"_q,
@@ -2288,7 +2288,7 @@ QString TryConvertUrlToLocal(QString url) {
 
 	using namespace qthelp;
 	auto matchOptions = RegExOption::CaseInsensitive;
-	// StaticGram: only our own sg:// scheme and staticgram.top links are
+	// ZevoGram: only our own sg:// scheme and staticgram.top links are
 	// handled in-app. tg://, t.me, telegram.me and telegram.dog belong to
 	// Telegram and are left as-is, so they open externally.
 	auto tonsiteMatch = (url.indexOf(u".ton") >= 0)
@@ -2298,7 +2298,7 @@ QString TryConvertUrlToLocal(QString url) {
 		const auto protocol = tonsiteMatch->captured(1);
 		return u"tonsite://"_q + url.mid(protocol.size());
 	}
-	// StaticGram: exteraGram settings links, also on t.me (Android
+	// ZevoGram: exteraGram settings links, also on t.me (Android
 	// IntentsController handles them in-app the same way).
 	if (const auto settingsMatch = regex_match(u"^(https?://)?(www\\.)?(t\\.me|telegram\\.me|telegram\\.dog|staticgram\\.top)/(exteraSettings|staticSettings)/?(\\?([^#]*))?(#|$)"_q, url, matchOptions)) {
 		const auto query = settingsMatch->captured(6);

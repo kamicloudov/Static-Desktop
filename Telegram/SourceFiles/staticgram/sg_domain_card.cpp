@@ -1,5 +1,5 @@
 /*
-This file is part of StaticGram Desktop, a fork of Telegram Desktop.
+This file is part of ZevoGram Desktop, a fork of Telegram Desktop.
 
 For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -18,7 +18,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include <QtNetwork/QNetworkReply>
 #include <QtSvg/QSvgRenderer>
 
-namespace StaticGram::Domains {
+namespace ZevoGram::Domains {
 namespace {
 
 // Android SGDomainCardDrawable, in its 1000x1000 units.
@@ -231,9 +231,9 @@ void PaintCardUnits(QPainter &p, const QString &name) {
 	p.setPen(QColor(0xDC, 0x38, 0x1A));
 	DrawCentered(p, font, label, pill.center().x(), pill.center().y());
 
-	// The ".ton домен StaticGram" line under the pill.
+	// The ".ton домен ZevoGram" line under the pill.
 	const auto caption = QString::fromUtf8(
-		".ton \xD0\xB4\xD0\xBE\xD0\xBC\xD0\xB5\xD0\xBD StaticGram");
+		".ton \xD0\xB4\xD0\xBE\xD0\xBC\xD0\xB5\xD0\xBD ZevoGram");
 	auto captionSize = 44;
 	auto captionFont = UnitsFont(st::normalFont->f, captionSize, QFont::Medium);
 	while (QFontMetricsF(captionFont).horizontalAdvance(caption)
@@ -453,4 +453,4 @@ void CardView::paintEvent(QPaintEvent *e) {
 	p.drawImage(rect.topLeft(), _local);
 }
 
-} // namespace StaticGram::Domains
+} // namespace ZevoGram::Domains

@@ -100,7 +100,7 @@ struct PaidMediaData {
 	};
 }
 
-// StaticGram: bot invoices in GRAM (currency "TON", amount in nanoton).
+// ZevoGram: bot invoices in GRAM (currency "TON", amount in nanoton).
 // The GRAM strings are not in the cloud langpacks, so pick ru / en here.
 [[nodiscard]] bool IsRussianUi() {
 	const auto id = Lang::GetInstance().id().toLower();
@@ -490,7 +490,7 @@ void SendCreditsBox(
 	const auto tonCheckLifetime = box->lifetime().make_state<rpl::lifetime>();
 	const auto button = box->addButton(rpl::single(QString()), [=] {
 		if (form->invoice.ton) {
-			// StaticGram: pay GRAM invoices from the GRAM (TON) balance.
+			// ZevoGram: pay GRAM invoices from the GRAM (TON) balance.
 			if (state->confirmButtonBusy.current()) {
 				return;
 			}

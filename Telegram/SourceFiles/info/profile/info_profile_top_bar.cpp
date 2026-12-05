@@ -420,7 +420,7 @@ TopBar::TopBar(
 	&_peer->session(),
 	(_savedMessages
 		? rpl::producer<Badge::Content>(rpl::single(Badge::Content()))
-		: StaticGramBadgeForPeer(_peer)),
+		: ZevoGramBadgeForPeer(_peer)),
 	nullptr,
 	_gifPausedChecker))
 , _hasActions(!_savedMessages
@@ -560,19 +560,19 @@ TopBar::TopBar(
 			std::move(badgeUpdates),
 			_staticGramBadge->updated());
 	}
-	// StaticGram: a fresh badge list when a profile opens (Android
+	// ZevoGram: a fresh badge list when a profile opens (Android
 	// ApiController.syncOnProfileOpen).
-	StaticGram::SyncBadgesOnProfileOpen();
+	ZevoGram::SyncBadgesOnProfileOpen();
 	if (_staticGramBadge) {
-		// StaticGram: one's own badge opens its settings, someone else's
+		// ZevoGram: one's own badge opens its settings, someone else's
 		// the box about it (Android SupporterPeerSheet).
 		const auto window = descriptor.controller;
 		const auto peer = _peer;
 		_staticGramBadge->setPremiumClickCallback([=] {
-			StaticGram::ShowPeerBadgeBox(window, peer);
+			ZevoGram::ShowPeerBadgeBox(window, peer);
 		});
 	}
-	StaticGram::BadgesUpdated() | rpl::on_next([=] {
+	ZevoGram::BadgesUpdated() | rpl::on_next([=] {
 		if (staticGramBannerImage().isNull() == _bannerShown) {
 			// The banner appeared or disappeared: the colors change.
 			updateCollectibleStatus();
@@ -830,11 +830,11 @@ QImage TopBar::staticGramBannerImage() const {
 	if (!user || _savedMessages) {
 		return QImage();
 	}
-	return StaticGram::UserBannerImage(
+	return ZevoGram::UserBannerImage(
 		uint64(user->id.value & PeerId::kChatTypeMask));
 }
 
-bool TopBar::paintStaticGramBanner(QPainter &p, const QRect &clip) {
+bool TopBar::paintZevoGramBanner(QPainter &p, const QRect &clip) {
 	const auto image = staticGramBannerImage();
 	if (image.isNull() || width() <= 0 || height() <= 0) {
 		return false;
@@ -845,7 +845,7 @@ bool TopBar::paintStaticGramBanner(QPainter &p, const QRect &clip) {
 	// zooming while the header collapses.
 	const auto fullHeight = std::max(maximumHeight(), h);
 	const auto ratio = style::DevicePixelRatio();
-	const auto id = StaticGram::BannerOfUser(
+	const auto id = ZevoGram::BannerOfUser(
 		uint64(_peer->id.value & PeerId::kChatTypeMask)).id;
 	const auto size = QSize(w, fullHeight);
 	if (_bannerScaled.isNull()
@@ -2238,7 +2238,7 @@ void TopBar::updateTitlePosition(float64 progressCurrent) {
 	if (_badge) {
 		_badge->move(badgeLeft, badgeTop, badgeBottom);
 	}
-	// StaticGram: name [emoji status] [exteraStatic badge] [verified].
+	// ZevoGram: name [emoji status] [exteraStatic badge] [verified].
 	const auto staticGramLeft = badgeLeft
 		+ (badgeWidget ? badgeWidget->width() : 0);
 	if (_staticGramBadge) {
@@ -3058,7 +3058,7 @@ void TopBar::paintUserpic(QPainter &p, const QRect &geometry) {
 void TopBar::paintEvent(QPaintEvent *e) {
 	auto p = QPainter(this);
 	// Mokagram: прямой низ и заливка уголков, пока плашка музыки показана.
-	// StaticGram: upstream 7.4 pills live inside the header now.
+	// ZevoGram: upstream 7.4 pills live inside the header now.
 	const auto music = false;
 	if (!music) {
 		// Mokagram: без музыки шапка (и свёрнутая тоже) скруглена целиком.
@@ -3118,7 +3118,7 @@ void TopBar::paintEvent(QPaintEvent *e) {
 			p.drawImage(x, y, _cachedGradient);
 		}
 	}
-	const auto bannerPainted = paintStaticGramBanner(p, clipBounds);
+	const auto bannerPainted = paintZevoGramBanner(p, clipBounds);
 	if (_patternEmoji && _patternEmoji->ready()) {
 		if (bannerPainted) {
 			// Over a banner the pattern stays, softer.
@@ -3140,13 +3140,13 @@ void TopBar::paintEvent(QPaintEvent *e) {
 		paintUserpic(p, geometry);
 		paintStoryOutline(p, geometry);
 		if (!_hasStories && !_savedMessages && !_topicIconView) {
-			// StaticGram: avatar frame, faded like the story outline.
+			// ZevoGram: avatar frame, faded like the story outline.
 			const auto frameAlpha = std::clamp(
 				(_progress.current() - kStoryOutlineFadeEnd)
 					/ kStoryOutlineFadeRange,
 				0.,
 				1.);
-			StaticGram::PaintPeerAvatarFrame(
+			ZevoGram::PaintPeerAvatarFrame(
 				p,
 				_peer,
 				QRectF(geometry),

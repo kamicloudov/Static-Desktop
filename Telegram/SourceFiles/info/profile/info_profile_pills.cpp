@@ -59,8 +59,8 @@ PillsRow::PillsRow(
 	const auto balance = _balance.get();
 	balance->setClickedCallback([=] {
 		if (balance->actionable()) {
-			// StaticGram: our sgcard sheet, not the upstream wallet.
-			StaticGram::Money::ShowCardSheet(controller, user);
+			// ZevoGram: our sgcard sheet, not the upstream wallet.
+			ZevoGram::Money::ShowCardSheet(controller, user);
 		}
 	});
 	const auto music = _music.get();

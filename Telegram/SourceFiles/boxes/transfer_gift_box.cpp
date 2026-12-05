@@ -795,10 +795,10 @@ void ExportOnBlockchain(
 	}, move->lifetime());
 }
 
-// StaticGram: «Перенести в кошелёк» (Android StarGiftSheet
+// ZevoGram: «Перенести в кошелёк» (Android StarGiftSheet
 // .openMoveToMyWalletAlert): payments.withdrawStarGift mints the gift into
-// the account's custodial wallet on the StaticGram chain. The upstream box
-// above needs the client-side TON wallet, which StaticGram does not use.
+// the account's custodial wallet on the ZevoGram chain. The upstream box
+// above needs the client-side TON wallet, which ZevoGram does not use.
 // The cloud password is asked only when the server wants it (2FA on).
 void SgMoveToWalletBox(
 		not_null<Ui::GenericBox*> box,
@@ -831,7 +831,7 @@ void SgMoveToWalletBox(
 			state->address.value(),
 			st::giftMoveToWalletPath),
 		st::boxRowPadding + QMargins(0, st::boxPadding.top(), 0, 0));
-	StaticGram::Money::LoadWalletAddress(session, crl::guard(box, [=](
+	ZevoGram::Money::LoadWalletAddress(session, crl::guard(box, [=](
 			QString address) {
 		state->address = address;
 	}));
@@ -897,7 +897,7 @@ void SgMoveToWalletBox(
 			return;
 		}
 		const auto type = error.type();
-		const auto text = StaticGram::Money::NftErrorText(type);
+		const auto text = ZevoGram::Money::NftErrorText(type);
 		if (type == u"FROZEN_METHOD_INVALID"_q
 			&& strong->uiShow()->showFrozenError()) {
 			return;
@@ -1208,7 +1208,7 @@ void Controller::init(not_null<PeerListBox*> box) {
 			_gift,
 			_giftId,
 			when,
-			// StaticGram: own collectibles always go to the custodial
+			// ZevoGram: own collectibles always go to the custodial
 			// chain wallet (Android canMoveToMyWallet).
 			true,
 			_shownOnProfile);

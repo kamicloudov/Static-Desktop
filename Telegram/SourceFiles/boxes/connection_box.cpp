@@ -413,7 +413,7 @@ void ShareProxy(
 	}
 	const auto trimmed = candidates.front().trimmed();
 	const auto converted = Core::TryConvertUrlToLocal(trimmed);
-	const auto telegram = StaticGram::Proxies::TelegramLinkToLocal(trimmed);
+	const auto telegram = ZevoGram::Proxies::TelegramLinkToLocal(trimmed);
 	const auto local = !telegram.isEmpty()
 		? telegram
 		: converted.isEmpty()
@@ -469,8 +469,8 @@ void AddProxyFromClipboard(
 			? tr::lng_proxy_add_from_clipboard_existing_toast
 			: tr::lng_proxy_add_from_clipboard_good_toast)(tr::now);
 		if (isSingle) {
-			// StaticGram: a Telegram MTProxy most likely does not work here.
-			show->showToast(StaticGram::Proxies::NeedsWarning(proxy)
+			// ZevoGram: a Telegram MTProxy most likely does not work here.
+			show->showToast(ZevoGram::Proxies::NeedsWarning(proxy)
 				? tr::lng_sg_proxy_not_for_sg(tr::now)
 				: toast);
 		}
@@ -484,7 +484,7 @@ void AddProxyFromClipboard(
 	for (const auto &maybeUrl : maybeUrls) {
 		const auto trimmed = maybeUrl.trimmed();
 		const auto local = Core::TryConvertUrlToLocal(trimmed);
-		const auto telegram = StaticGram::Proxies::TelegramLinkToLocal(
+		const auto telegram = ZevoGram::Proxies::TelegramLinkToLocal(
 			trimmed);
 		const auto check = !telegram.isEmpty()
 			? telegram
@@ -1281,9 +1281,9 @@ void ProxiesBox::setupContent() {
 			st::proxyAboutPadding),
 		style::margins(0, 0, 0, st::proxyRowPadding.top()));
 
-	// StaticGram: the official proxies, one tap to connect (Android
+	// ZevoGram: the official proxies, one tap to connect (Android
 	// ProxyListActivity, app config sg_official_proxies).
-	const auto official = StaticGram::Proxies::OfficialList();
+	const auto official = ZevoGram::Proxies::OfficialList();
 	if (!official.empty()) {
 		inner->add(
 			object_ptr<Ui::FlatLabel>(
@@ -1292,7 +1292,7 @@ void ProxiesBox::setupContent() {
 				st::defaultSubsectionTitle),
 			st::defaultSubsectionTitlePadding);
 		for (const auto &proxy : official) {
-			const auto data = StaticGram::Proxies::ToProxyData(proxy);
+			const auto data = ZevoGram::Proxies::ToProxyData(proxy);
 			Settings::AddButtonWithLabel(
 				inner,
 				rpl::single(proxy.title),
@@ -1585,7 +1585,7 @@ void ProxyBox::refreshButtons() {
 
 void ProxyBox::save() {
 	if (const auto data = collectData()) {
-		if (StaticGram::Proxies::NeedsWarning(data)) {
+		if (ZevoGram::Proxies::NeedsWarning(data)) {
 			// Android ProxySettingsActivity: Telegram MTProxies only
 			// forward to Telegram servers.
 			showToast(tr::lng_sg_proxy_not_for_sg(tr::now));
@@ -2135,7 +2135,7 @@ void ProxiesBoxController::ShowApplyConfirmation(
 				st::proxyApplyBoxSponsorMargin,
 				st::proxyApplyBoxSponsorMargin);
 		}
-		if (StaticGram::Proxies::NeedsWarning(proxy)) {
+		if (ZevoGram::Proxies::NeedsWarning(proxy)) {
 			auto warning = object_ptr<Ui::FlatLabel>(
 				table,
 				tr::lng_sg_proxy_not_for_sg(),
@@ -2632,7 +2632,7 @@ void ProxiesBoxController::updateView(const Item &item) {
 				|| state == ItemState::Unavailable),
 		state,
 		(item.data.type != Type::Web
-			&& StaticGram::Proxies::IsOfficialHost(item.data.host)),
+			&& ZevoGram::Proxies::IsOfficialHost(item.data.host)),
 	});
 }
 

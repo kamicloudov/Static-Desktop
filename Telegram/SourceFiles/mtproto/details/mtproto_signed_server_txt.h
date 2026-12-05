@@ -12,7 +12,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 namespace MTP::details {
 
-// StaticGram: signed server-address record, same format and check as the
+// ZevoGram: signed server-address record, same format and check as the
 // Android client (tgnet ConnectionsManager.cpp verifyShuzaGramAttestation).
 //
 // TXT _cfg.staticgram.top = "v1:<ip>:<port>:<base64 signature>", where the

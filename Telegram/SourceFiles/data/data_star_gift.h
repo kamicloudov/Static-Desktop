@@ -151,7 +151,7 @@ struct UniqueGift {
 [[nodiscard]] QString UniqueGiftName(const UniqueGift &gift);
 [[nodiscard]] QString UniqueGiftName(const QString &title, int number);
 
-// StaticGram: letter "numbers" of collectibles ("#VIP", "#ЛЕВ"). The label
+// ZevoGram: letter "numbers" of collectibles ("#VIP", "#ЛЕВ"). The label
 // travels in the slug (see UniqueGiftNumberLabel), the number is a free
 // negative one that older clients show.
 [[nodiscard]] QString UniqueGiftNumberLabel(int number, const QString &slug);

@@ -41,7 +41,7 @@ void SendCreditsBox(
 
 [[nodiscard]] TextWithEntities CreditsEmojiSmall();
 
-// StaticGram: TON (GRAM) icon + "1.5 GRAM" for an amount in nanoton.
+// ZevoGram: TON (GRAM) icon + "1.5 GRAM" for an amount in nanoton.
 [[nodiscard]] TextWithEntities TonEmojiSmall();
 [[nodiscard]] TextWithEntities TonAmountWithEmoji(int64 nanos);
 

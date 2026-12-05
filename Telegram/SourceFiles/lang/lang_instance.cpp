@@ -808,7 +808,7 @@ namespace details {
 
 QString Current(ushort key) {
 	Test::NoteLangRead(key);
-	return StaticGram::LangValue(key, GetInstance().getValue(key));
+	return ZevoGram::LangValue(key, GetInstance().getValue(key));
 }
 
 rpl::producer<QString> Value(ushort key) {

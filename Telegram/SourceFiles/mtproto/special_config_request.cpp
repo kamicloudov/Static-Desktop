@@ -25,11 +25,11 @@ namespace {
 
 constexpr auto kSendNextTimeout = crl::time(800);
 
-// StaticGram: the config channel is verified with OUR server identity key, so
+// ZevoGram: the config channel is verified with OUR server identity key, so
 // a configSimple blob is accepted only if we signed it (a real-Telegram blob,
 // signed with Telegram's key, is rejected). Stored XOR-obfuscated. NOTE: the
 // transport domains used below are still Google/Firebase-hosted (Telegram's
-// original fallback infra); re-homing them to a StaticGram endpoint is
+// original fallback infra); re-homing them to a ZevoGram endpoint is
 // server-side work tracked separately -- this only fixes the signing key.
 	static const unsigned char sgCfgKeyA[] = {
 		0xbb, 0x3d, 0xa9, 0xc8, 0x4a, 0x27, 0x6d, 0x04, 0xc5, 0xaa,

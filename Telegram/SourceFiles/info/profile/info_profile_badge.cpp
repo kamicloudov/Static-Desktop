@@ -29,7 +29,7 @@ namespace {
 
 [[nodiscard]] bool HasPremiumClick(const Badge::Content &content) {
 	return content.badge == BadgeType::Premium
-		|| content.badge == BadgeType::StaticGram
+		|| content.badge == BadgeType::ZevoGram
 		|| (content.badge == BadgeType::Verified && content.emojiStatusId);
 }
 
@@ -95,7 +95,7 @@ void Badge::setContent(Content content) {
 				return tr::lng_profile_bot_emoji_status_access(tr::now);
 			}
 			return tr::lng_premium_summary_title(tr::now);
-		case BadgeType::StaticGram:
+		case BadgeType::ZevoGram:
 			return tr::lng_profile_bot_emoji_status_access(tr::now);
 		case BadgeType::Scam:
 			return tr::lng_scam_badge(tr::now);
@@ -111,7 +111,7 @@ void Badge::setContent(Content content) {
 	case BadgeType::Verified:
 	case BadgeType::BotVerified:
 	case BadgeType::Premium:
-	case BadgeType::StaticGram: {
+	case BadgeType::ZevoGram: {
 		const auto id = _content.emojiStatusId;
 		const auto emoji = id
 			? (Data::FrameSizeFromTag(sizeTag())
@@ -324,13 +324,13 @@ rpl::producer<Badge::Content> BotVerifyBadgeForPeer(
 	});
 }
 
-rpl::producer<Badge::Content> StaticGramBadgeForPeer(
+rpl::producer<Badge::Content> ZevoGramBadgeForPeer(
 		not_null<PeerData*> peer) {
 	const auto compute = [=] {
-		const auto id = StaticGram::BadgeDocumentId(peer);
+		const auto id = ZevoGram::BadgeDocumentId(peer);
 		return id
 			? Badge::Content{
-				BadgeType::StaticGram,
+				BadgeType::ZevoGram,
 				EmojiStatusId{ .documentId = id },
 			}
 			: Badge::Content();
@@ -338,7 +338,7 @@ rpl::producer<Badge::Content> StaticGramBadgeForPeer(
 	return rpl::single(
 		rpl::empty
 	) | rpl::then(
-		StaticGram::BadgesUpdated()
+		ZevoGram::BadgesUpdated()
 	) | rpl::map(compute);
 }
 

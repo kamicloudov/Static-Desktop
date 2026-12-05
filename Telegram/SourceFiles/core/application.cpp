@@ -322,7 +322,7 @@ void Application::run() {
 
 	startLocalStorage();
 
-	// StaticGram: only the design part of mokaGram is kept (look settings
+	// ZevoGram: only the design part of mokaGram is kept (look settings
 	// with their built-in defaults, palette, avatar shapes, animations).
 	Mokagram::Settings::Load();
 	Mokagram::Appearance::RegisterSettings();
@@ -494,7 +494,7 @@ void Application::run() {
 
 	processCreatedWindow(_lastActivePrimaryWindow);
 
-	StaticGram::SetupForcedUpdate(_lifetime);
+	ZevoGram::SetupForcedUpdate(_lifetime);
 
 	_savedWindows->startRestore();
 
@@ -1375,7 +1375,7 @@ bool Application::openInternalUrl(const QString &url, QVariant context) {
 }
 
 QString Application::changelogLink() const {
-	// StaticGram: shown in the "updated to version" notice after an update.
+	// ZevoGram: shown in the "updated to version" notice after an update.
 	return u"https://dl.staticgram.top/"_q;
 }
 
@@ -2162,7 +2162,7 @@ void Application::RegisterUrlScheme() {
 		.executable = Platform::ExecutablePathForShortcuts(),
 		.arguments = arguments,
 		.protocol = u"sg"_q,
-		.protocolName = u"StaticGram Link"_q,
+		.protocolName = u"ZevoGram Link"_q,
 		.shortAppName = u"staticgram"_q,
 		.longAppName = QCoreApplication::applicationName(),
 		.displayAppName = AppName.utf16(),

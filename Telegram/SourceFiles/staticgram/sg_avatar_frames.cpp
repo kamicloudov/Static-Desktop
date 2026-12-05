@@ -1,5 +1,5 @@
 /*
-This file is part of StaticGram Desktop, a fork of Telegram Desktop.
+This file is part of ZevoGram Desktop, a fork of Telegram Desktop.
 
 For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -30,7 +30,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include <memory>
 #include <vector>
 
-namespace StaticGram {
+namespace ZevoGram {
 namespace {
 
 constexpr auto kPi = 3.14159265358979323846;
@@ -2522,4 +2522,4 @@ void ClearAvatarFramesCache() {
 	Layered().clear();
 }
 
-} // namespace StaticGram
+} // namespace ZevoGram

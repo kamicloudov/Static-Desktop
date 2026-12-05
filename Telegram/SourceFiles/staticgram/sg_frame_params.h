@@ -1,5 +1,5 @@
 /*
-This file is part of StaticGram Desktop, a fork of Telegram Desktop.
+This file is part of ZevoGram Desktop, a fork of Telegram Desktop.
 
 For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -12,7 +12,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 #include <optional>
 
-namespace StaticGram::FrameParams {
+namespace ZevoGram::FrameParams {
 
 // Avatar frames v2 settings (Android FrameParams, frames-demo/CONTRACT.md).
 // Wire form: profile list "frame_params": {"palette":"blue","speed":"1.5"}
@@ -53,4 +53,4 @@ using Values = QMap<QString, QString>;
 // "frame <style> key=value ..." with non-default keys, "frame none".
 [[nodiscard]] QString ToCommand(const QString &style, const Values &values);
 
-} // namespace StaticGram::FrameParams
+} // namespace ZevoGram::FrameParams

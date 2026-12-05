@@ -13,7 +13,7 @@ class RpWidget;
 
 namespace Window {
 
-// StaticGram: one-time animated logo overlay shown above the window body
+// ZevoGram: one-time animated logo overlay shown above the window body
 // on application start. Removes itself after the animation finishes.
 void ShowStartupSplash(not_null<Ui::RpWidget*> body);
 
